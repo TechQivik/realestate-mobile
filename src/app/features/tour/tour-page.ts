@@ -40,6 +40,9 @@ export class TourPage {
   protected readonly motion = signal(false);
   protected readonly moving = signal(false);
   protected readonly inVr = signal(false);
+  /** Until the first touch, the 360 sign and the hint cover part of the picture. */
+  protected readonly touched = signal(false);
+  protected readonly full = signal(false);
   protected readonly backTo = computed(() => (this.id() ? `/property/${this.id()}` : '/tabs/home'));
   protected readonly heading = computed(() =>
     this.i18n.t(this.tab() === 'vr' ? 'vr.title' : this.tab() === 'plan' ? 'tour.tabPlan' : 'tour.title'));
@@ -77,6 +80,7 @@ export class TourPage {
       if (!this.open) return stage.close();
       this.stage = stage;
       this.loading.set(false);
+      if (this.tab() === '360' && !this.touched()) stage.turnSlowly();
       this.motion.set(await stage.hasMotion());
     } catch {
       this.fail();
@@ -98,6 +102,7 @@ export class TourPage {
 
   protected async go(sceneId: string, keepView = false): Promise<void> {
     const scene = this.tour()?.scenes.find((s) => s.id === sceneId);
+    this.touched.set(true);
     this.tab.update((tab) => (tab === 'plan' ? '360' : tab));
     if (!scene || !this.stage || this.loading() || scene === this.scene()) return;
     this.loading.set(true);
@@ -113,6 +118,7 @@ export class TourPage {
 
   protected async choose(tab: Mode): Promise<void> {
     if (tab === 'plan' && this.tour()?.plan) await import('@google/model-viewer');
+    this.full.set(false);
     this.tab.set(tab);
   }
 

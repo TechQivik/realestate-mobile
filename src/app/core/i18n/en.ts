@@ -108,6 +108,8 @@ export const en = {
   'tour.sample': 'Sample flat, not a real listing',
   'tour.zoomIn': 'Zoom in',
   'tour.zoomOut': 'Zoom out',
+  'tour.full': 'Full screen',
+  'tour.leaveFull': 'Leave full screen',
   'tour.notFull': 'This picture is not a full 360° photo, so you can only see part of the room.',
   'tour.noMotion': 'This device has no motion sensor. Drag to look around instead.',
   'tour.noPlan': 'No floor plan yet',

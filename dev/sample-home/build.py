@@ -14,8 +14,8 @@ import bpy
 from mathutils import Matrix
 
 WHAT, OUT = sys.argv[1], os.path.abspath(sys.argv[2])
-WIDTH = int(sys.argv[3]) if len(sys.argv) > 3 else 4096
-SAMPLES = int(sys.argv[4]) if len(sys.argv) > 4 else 16
+WIDTH = int(sys.argv[3]) if len(sys.argv) > 3 else 6144
+SAMPLES = int(sys.argv[4]) if len(sys.argv) > 4 else 8
 PICTURE = WHAT != 'models'
 CEILING = 2.8
 EYE = 1.5
@@ -193,14 +193,19 @@ def wall(along, at, start, end, openings=(), color='wall', top=CEILING, thick=.1
         piece(a, b, 0, low)
         piece(a, b, high, top)
         frame = 'white' if low else 'wood'
-        for side in (a, b):
-            if high <= top or not low:
-                box(*((side, at) if along == 'x' else (at, side)), low, *((.05, thick + .05) if along == 'x' else (thick + .05, .05)), min(high, top) - low, frame)
-        if high <= top:
-            for level in ((low, high - .05) if low else (high - .05,)):
-                box(*(((a + b) / 2, at) if along == 'x' else (at, (a + b) / 2)), level, *((b - a, thick + .05) if along == 'x' else (thick + .05, b - a)), .05, frame)
+        def bar(where, size, underside, height):
+            box(*((where, at) if along == 'x' else (at, where)), underside, *((size, thick + .05) if along == 'x' else (thick + .05, size)), height, frame)
+        # The side posts stop at the cross bars: two faces in the same place would be drawn black.
+        lintel = high <= top
+        foot, head = low + .05 if low and lintel else low, high - .05 if lintel else top
+        if lintel or not low:
+            for side in (a, b):
+                bar(side, .05, foot, head - foot)
+        if lintel:
+            bar((a + b) / 2, b - a + .05, head, .05)
             if low:
-                box(*(((a + b) / 2, at) if along == 'x' else (at, (a + b) / 2)), low, *((.04, .04) if along == 'x' else (.04, .04)), high - low, frame)
+                bar((a + b) / 2, b - a + .05, low, .05)
+                box(*(((a + b) / 2, at) if along == 'x' else (at, (a + b) / 2)), foot, .04, .04, head - foot, frame)
         edge = b
     piece(edge, end, 0, top)
 
@@ -218,8 +223,8 @@ def flat(top=CEILING):
     wall('y', 0, 0, 8, [(5.5, 6.7, 1.1, 2.1)], top=top)
     wall('y', 10, 0, 8, [(1.3, 2.9, *window)], top=top)
     wall('y', 6, 0, 8, [(3.15, 4.05, 0, 2.1), (5.85, 6.75, 0, 2.1)], top=top)
-    wall('x', 4.6, 0, 3.5, [(1.3, 2.2, 0, 2.1)], top=top)
-    wall('y', 3.5, 4.6, 8, top=top)
+    wall('x', 4.6, 0, 3.56, [(1.3, 2.2, 0, 2.1)], top=top)
+    wall('y', 3.5, 4.66, 8, top=top)
     wall('x', 4.6, 6, 10, top=top)
 
     # Living and dining
@@ -242,8 +247,8 @@ def flat(top=CEILING):
     # Kitchen: an L along the north and west walls
     box(1.75, 7.62, .1, 3.3, .58, .78, 'navy', .004)
     box(.37, 6.0, .1, .58, 2.66, .78, 'navy', .004)
-    box(1.75, 7.6, .88, 3.36, .64, .04, 'stone', .006)
-    box(.39, 5.98, .88, .64, 2.7, .04, 'stone', .006)
+    box(1.75, 7.6, .88, 3.36, .64, .04, 'stone')
+    box(.39, 5.955, .88, .64, 2.65, .04, 'stone')
     for i in range(6):
         box(.9 + i * .5, 7.32, .5, .16, .015, .015, 'steel')
     for i in range(4):
@@ -361,7 +366,7 @@ def take_picture(name):
     bpy.ops.render.render(write_still=True)
     from PIL import Image
     picture = Image.open(scene.render.filepath).convert('RGB')
-    picture.save(f'{OUT}/{name}.webp', quality=84, method=6)
+    picture.save(f'{OUT}/{name}.webp', quality=88, method=6)
     os.remove(scene.render.filepath)
     # The thumbnail shows the same direction as the first view in tour.ts.
     yaw = {'living': -84, 'kitchen': -18, 'bedroom': 148, 'bedroom2': 62}[name]

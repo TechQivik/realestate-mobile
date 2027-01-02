@@ -1,4 +1,5 @@
 import type { Viewer } from '@photo-sphere-viewer/core';
+import type { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin';
 import type { GyroscopePlugin } from '@photo-sphere-viewer/gyroscope-plugin';
 import type { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import type { StereoPlugin } from '@photo-sphere-viewer/stereo-plugin';
@@ -33,26 +34,32 @@ export class TourStage {
     private readonly gyroscope: GyroscopePlugin,
     private readonly markers: MarkersPlugin,
     private readonly stereo: StereoPlugin,
+    private readonly autorotate: AutorotatePlugin,
     private readonly events: StageEvents,
   ) {}
 
   /** The 3D code is large, so it loads only here. */
   static async open(container: HTMLElement, scene: Scene, events: StageEvents): Promise<TourStage> {
-    const [core, gyro, marks, eyes] = await Promise.all([
+    const [core, gyro, marks, eyes, turn] = await Promise.all([
       import('@photo-sphere-viewer/core'),
       import('@photo-sphere-viewer/gyroscope-plugin'),
       import('@photo-sphere-viewer/markers-plugin'),
       import('@photo-sphere-viewer/stereo-plugin'),
+      import('@photo-sphere-viewer/autorotate-plugin'),
     ]);
     const viewer = new core.Viewer({
       container, navbar: false, lang: { stereoNotification: events.texts.leave, pleaseRotate: events.texts.rotate, tapToContinue: events.texts.rotateHint },
       loadingTxt: '', defaultZoomLvl: 0, minFov: 25,
-      plugins: [gyro.GyroscopePlugin, marks.MarkersPlugin, eyes.StereoPlugin],
+      plugins: [
+        gyro.GyroscopePlugin, marks.MarkersPlugin, eyes.StereoPlugin,
+        // null means "only when start() is called". The plugin's types leave it out.
+        turn.AutorotatePlugin.withConfig({ autostartDelay: null as unknown as number, autostartOnIdle: false, autorotateSpeed: '0.6rpm' }),
+      ],
     });
     const gyroscope = viewer.getPlugin<GyroscopePlugin>(gyro.GyroscopePlugin);
     const markers = viewer.getPlugin<MarkersPlugin>(marks.MarkersPlugin);
     const stereo = viewer.getPlugin<StereoPlugin>(eyes.StereoPlugin);
-    const stage = new TourStage(viewer, gyroscope, markers, stereo, events);
+    const stage = new TourStage(viewer, gyroscope, markers, stereo, viewer.getPlugin<AutorotatePlugin>(turn.AutorotatePlugin), events);
     viewer.addEventListener('load-progress', ({ progress }) => events.progress(Math.round(progress)));
     viewer.addEventListener('panorama-loaded', ({ data }) => {
       const size = data.panoData as { fullWidth: number; croppedWidth: number; fullHeight: number; croppedHeight: number };
@@ -85,6 +92,11 @@ export class TourStage {
     }
     this.scene = scene;
     this.drawSigns();
+  }
+
+  /** Turns slowly to show that there is more to see. Any touch stops it. */
+  turnSlowly(): void {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.autorotate.start();
   }
 
   /** Draws the signs again, for example in another language. */

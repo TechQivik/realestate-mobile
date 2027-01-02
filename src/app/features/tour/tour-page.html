@@ -1,4 +1,4 @@
-@if (!inVr()) {
+@if (!inVr() && !full()) {
   <ion-header>
     <ion-toolbar color="primary">
       <ion-buttons slot="start"><ion-back-button [defaultHref]="backTo()" text="" [attr.aria-label]="i18n.t('common.back')" /></ion-buttons>
@@ -7,8 +7,8 @@
   </ion-header>
 }
 <ion-content [scrollY]="false">
-  <div class="page" [class.vr]="inVr()">
-    <div class="view">
+  <div class="page" [class.vr]="inVr()" [class.full]="full()">
+    <div class="view" (pointerdown)="touched.set(true)">
       @if (failed()) {
         <app-state-message icon="alert-circle-outline" [heading]="i18n.t('tour.failed')" [action]="i18n.t('tour.photos')" (act)="back()" />
       } @else {
@@ -24,9 +24,16 @@
           <div class="tools">
             <button type="button" (click)="zoom(25)" [attr.aria-label]="i18n.t('tour.zoomIn')"><ion-icon name="add-outline" aria-hidden="true" /></button>
             <button type="button" (click)="zoom(-25)" [attr.aria-label]="i18n.t('tour.zoomOut')"><ion-icon name="remove-outline" aria-hidden="true" /></button>
+            <button type="button" (click)="full.set(!full())" [attr.aria-label]="i18n.t(full() ? 'tour.leaveFull' : 'tour.full')"><ion-icon [name]="full() ? 'contract-outline' : 'expand-outline'" aria-hidden="true" /></button>
             <button type="button" (click)="toggleMotion()" [attr.aria-pressed]="moving()" [attr.aria-label]="i18n.t('tour.motion')"><ion-icon name="phone-portrait-outline" aria-hidden="true" /></button>
           </div>
-          @if (!loading()) { <p class="hint">{{ i18n.t('tour.hint') }}</p> }
+          @if (!loading() && !touched()) {
+            <svg class="sign" viewBox="0 0 160 110" aria-hidden="true">
+              <text x="80" y="50" text-anchor="middle">360°</text>
+              <path d="M30 52C14 58 6 65 6 73c0 15 33 27 74 27M130 52c16 6 24 13 24 21 0 12-20 22-49 26M115 90l-12 9 13 8" />
+            </svg>
+            <p class="hint">{{ i18n.t('tour.hint') }}</p>
+          }
         }
       }
       @if (!inVr() && tab() === 'vr' && !failed()) {
@@ -55,7 +62,7 @@
       }
     </div>
 
-    @if (!inVr()) {
+    @if (!inVr() && !full()) {
       <footer>
         @if (tour(); as tour) {
           @if (tour.scenes.length > 1 && tab() !== 'plan') {

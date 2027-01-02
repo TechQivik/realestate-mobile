@@ -1,5 +1,7 @@
 .page { display: flex; flex-direction: column; height: 100%; }
 .view { position: relative; flex: 1; min-height: 0; background: var(--app-navy, #0b1f4b); }
+/* Without the header, the buttons must stay clear of the phone's status bar. */
+.full { --edge: 1; }
 .vr .view { background: #000; }
 .stage, .cover { position: absolute; inset: 0; }
 .wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; pointer-events: none; }
@@ -7,7 +9,9 @@
 .notes p, .hint { margin: 0; padding: 6px 12px; border-radius: 12px; background: #0b1f4bd9; color: #fff; font-size: .875rem; line-height: 1.4; }
 .notes .warn { background: #fff3e2; color: #5b3300; }
 .hint { position: absolute; bottom: 12px; left: 16px; right: 16px; width: fit-content; margin: 0 auto; text-align: center; pointer-events: none; }
-.tools { position: absolute; top: 12px; right: 12px; display: grid; gap: 8px; }
+.sign { position: absolute; inset: 0; width: 168px; margin: auto; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 5px #0b1f4bb0); pointer-events: none; }
+.sign text { fill: #fff; stroke: none; font: 800 46px var(--ion-font-family); }
+.tools { position: absolute; top: calc(12px + var(--ion-safe-area-top, 0px) * var(--edge, 0)); right: 12px; display: grid; gap: 8px; }
 .tools button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--ion-color-primary); font-size: 1.5rem; }
 .tools [aria-pressed='true'] { background: var(--ion-color-primary); color: #fff; }
 
