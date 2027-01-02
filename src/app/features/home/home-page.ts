@@ -39,6 +39,7 @@ export class HomePage {
 
   protected readonly tiles = TILES;
   protected readonly newest = computed(() => this.latest.homes()?.slice(0, 5) ?? []);
+  protected readonly tours = computed(() => this.latest.homes()?.filter((home) => home.has360).slice(0, 6) ?? []);
 
   constructor() {
     void this.latest.load();

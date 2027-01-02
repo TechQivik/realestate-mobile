@@ -17,7 +17,7 @@ import { I18n } from '../../core/i18n/i18n';
     </ion-header>
     <ion-content>
       <main class="app-page">
-        <img class="logo" src="logo-full.webp" alt="TechQIVIK. Powering the Digital Future in Real Estate" width="300" height="79" />
+        <img class="logo" src="logo.webp" alt="TQ Real Estate" width="240" height="63" />
         <h1 class="app-title">{{ i18n.t(mode() === 'login' ? 'auth.welcome' : 'auth.join') }}</h1>
         <p class="app-muted">{{ i18n.t(mode() === 'login' ? 'auth.welcomeText' : 'auth.joinText') }}</p>
         <form novalidate (submit)="submit($event)">

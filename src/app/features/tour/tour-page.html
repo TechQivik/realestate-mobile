@@ -18,7 +18,8 @@
         }
         @if (!inVr() && tab() === '360') {
           <div class="notes">
-            @if (tour()?.sample) { <p>{{ i18n.t('tour.sample') }}</p> } @else if (title()) { <p>{{ title() }}</p> }
+            @if (title()) { <p>{{ title() }}</p> }
+            @if (tour()?.sample) { <p>{{ i18n.t('tour.sample') }}</p> }
             @if (partial()) { <p class="warn" role="status">{{ i18n.t('tour.notFull') }}</p> }
           </div>
           <div class="tools">

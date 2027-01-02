@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Browser } from '@capacitor/browser';
-import { IonButton, IonContent, IonHeader, IonIcon, IonToolbar } from '@ionic/angular';
+import { IonButton, IonContent, IonHeader, IonIcon, IonToolbar, NavController } from '@ionic/angular';
 import packageInfo from '../../../../package.json';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/auth/auth-service';
@@ -23,17 +23,21 @@ import { I18n } from '../../core/i18n/i18n';
           <ion-button expand="block" (click)="auth.ensureSignedIn()">{{ i18n.t('auth.login') }}</ion-button>
           </div>
         }
-        <h2 id="language">{{ i18n.t('profile.language') }}</h2>
-        <div class="chips" role="group" aria-labelledby="language">
-          <button type="button" class="chip" lang="en" [attr.aria-pressed]="i18n.language() === 'en'" (click)="i18n.choose('en')">English</button>
-          <button type="button" class="chip" lang="ta" [attr.aria-pressed]="i18n.language() === 'ta'" (click)="i18n.choose('ta')">தமிழ்</button>
+        <div class="menu app-card">
+          <button type="button" (click)="go('saved')"><ion-icon name="heart-outline" aria-hidden="true" />{{ i18n.t('tab.saved') }}<ion-icon name="chevron-forward" aria-hidden="true" /></button>
+          <button type="button" (click)="go('enquiries')"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true" />{{ i18n.t('tab.enquiries') }}<ion-icon name="chevron-forward" aria-hidden="true" /></button>
+          <button type="button" (click)="openWebsite()"><ion-icon name="open-outline" aria-hidden="true" />{{ i18n.t('profile.website') }}<ion-icon name="chevron-forward" aria-hidden="true" /></button>
         </div>
-        <div class="links">
-          <ion-button expand="block" fill="outline" (click)="openWebsite()"><ion-icon slot="start" name="open-outline" aria-hidden="true" />{{ i18n.t('profile.website') }}</ion-button>
-          @if (session.signedIn()) {
-            <ion-button expand="block" fill="clear" color="danger" (click)="auth.signOut()"><ion-icon slot="start" name="log-out-outline" aria-hidden="true" />{{ i18n.t('profile.logout') }}</ion-button>
-          }
+        <div class="language app-card">
+          <h2 id="language">{{ i18n.t('profile.language') }}</h2>
+          <div class="chips" role="group" aria-labelledby="language">
+            <button type="button" class="chip" lang="en" [attr.aria-pressed]="i18n.language() === 'en'" (click)="i18n.choose('en')">English</button>
+            <button type="button" class="chip" lang="ta" [attr.aria-pressed]="i18n.language() === 'ta'" (click)="i18n.choose('ta')">தமிழ்</button>
+          </div>
         </div>
+        @if (session.signedIn()) {
+          <ion-button expand="block" fill="clear" color="danger" (click)="auth.signOut()"><ion-icon slot="start" name="log-out-outline" aria-hidden="true" />{{ i18n.t('profile.logout') }}</ion-button>
+        }
         <p class="version app-muted">{{ i18n.t('profile.version', { version }) }}</p>
       </main>
     </ion-content>
@@ -45,16 +49,25 @@ import { I18n } from '../../core/i18n/i18n';
     .guest { margin-top: 8px; padding: 16px; } .guest h2 { margin-top: 0; }
     .email { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; padding: 16px; font-weight: 600; overflow-wrap: anywhere; }
     .email ion-icon { flex: none; padding: 10px; border-radius: 50%; background: var(--app-sky); color: var(--ion-color-primary); font-size: 1.375rem; }
-    .links { margin-top: 32px; }
-    .version { margin-top: 32px; text-align: center; font-size: .875rem; }
+    .menu { margin: 16px 0; overflow: hidden; }
+    .menu button { display: flex; gap: 14px; align-items: center; width: 100%; min-height: 56px; padding: 0 16px; background: none; color: inherit; font: 600 .9375rem var(--ion-font-family); text-align: start; }
+    .menu button + button { border-top: 1px solid var(--app-line); }
+    .menu ion-icon { color: var(--ion-color-primary); font-size: 1.375rem; }
+    .menu ion-icon:last-child { margin-left: auto; color: var(--app-muted); font-size: 1rem; }
+    .language { margin-bottom: 16px; padding: 16px; } .language h2 { margin-top: 0; }
+    .version { margin-top: 24px; text-align: center; font-size: .875rem; }
   `,
 })
 export class ProfilePage {
   protected readonly i18n = inject(I18n);
   protected readonly session = inject(SessionStore);
   protected readonly auth = inject(AuthService);
+  private readonly nav = inject(NavController);
   protected readonly version = packageInfo.version;
 
+  protected go(tab: 'saved' | 'enquiries'): void {
+    void this.nav.navigateRoot(`/tabs/${tab}`);
+  }
   protected openWebsite(): void {
     void Browser.open({ url: environment.websiteUrl });
   }

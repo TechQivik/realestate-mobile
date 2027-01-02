@@ -3,7 +3,7 @@ import { SAMPLE_TOUR, angleBetween, tourOf } from './tour';
 
 describe('tour', () => {
   it('shows a listing only what it has, and never the sample', () => {
-    const home = { id: '1', title: 'Flat', panorama: 'https://img.test/360.jpg' } as PropertyDetail;
+    const home = { id: '1', title: 'Flat', sample: false, panorama: 'https://img.test/360.jpg' } as PropertyDetail;
     expect(tourOf(home)).toMatchObject({ sample: false, plan: null, scenes: [{ panorama: 'https://img.test/360.jpg', links: [] }] });
     expect(tourOf({ ...home, panorama: null })).toBeNull();
   });

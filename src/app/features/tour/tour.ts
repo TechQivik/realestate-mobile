@@ -37,7 +37,7 @@ export interface Plan {
 export function tourOf(home: PropertyDetail): Tour | null {
   if (!home.panorama) return null;
   return {
-    sample: false,
+    sample: home.sample,
     plan: null,
     scenes: [{ id: 'main', label: 'tour.title', panorama: home.panorama, thumbnail: home.panorama, view: { yaw: 0, pitch: 0 }, links: [] }],
   };

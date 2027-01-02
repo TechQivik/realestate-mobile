@@ -52,6 +52,15 @@ export class I18n {
       home.category ? this.t(`category.${home.category}`) : '',
     ].filter(Boolean).join(' · ');
 
+  /** For example "1,200 sq.ft · Ready to move". Empty when nothing is stated. */
+  readonly more = (home: PropertySummary): string =>
+    [
+      home.areaSqft ? `${this.number(home.areaSqft)} ${this.t('home.area')}` : '',
+      home.possession ? this.t(home.possession === 'READY' ? 'home.ready' : 'home.building') : '',
+    ].filter(Boolean).join(' · ');
+
+  readonly count = (value: number): string => this.number(value);
+
   readonly date = (value: Date): string => this.format(value, { day: 'numeric', month: 'short', year: 'numeric' });
   readonly dateTime = (value: Date): string =>
     this.format(value, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });

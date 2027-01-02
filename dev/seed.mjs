@@ -35,11 +35,16 @@ const homes = Array.from({ length: 72 }, (_, i) => {
     price: rent ? 9000 + (i - 60) * 2500 : 18 + ((i * 17) % 190),
     images: i % 6 === 3 ? [] : built ? [outside, `${pictures}/inside-1.jpg`, `${pictures}/inside-2.jpg`] : [outside],
     panorama: built && i % 2 === 0 ? `${pictures}/room-360.jpg` : '',
+    bathrooms: built ? 1 + (i % 3) : 0,
+    areaSqft: i % 4 === 3 ? 0 : 600 + i * 35,
+    possession: built ? (i % 3 === 2 ? 'Under Construction' : 'Ready to Move') : '',
+    description: i % 5 === 0 ? 'Close to schools and the bus stand.\nMade-up text for testing.' : '',
     status: 'approved',
     owner: owners.active._id,
   };
 });
 homes.push({ ...homes[2], title: 'Expired Business Flat', area: 'Ooty', owner: owners.expired._id });
+homes.push({ ...homes[0], title: 'Sample: Show Flat', area: 'Yercaud', sample: true });
 homes.push({ ...homes[0], title: 'Waiting For Approval', area: 'Ooty', status: 'pending' });
 
 const client = await MongoClient.connect(url);

@@ -1,6 +1,7 @@
 /** App-side models. Both backend contracts are mapped to these, so screens never see raw API data. */
 export type TransactionType = 'SALE' | 'RENT';
 export type Category = 'APARTMENT' | 'INDEPENDENT_HOUSE' | 'PLOT' | 'COMMERCIAL';
+export type Possession = 'READY' | 'UNDER_CONSTRUCTION';
 export type SortOrder = 'NEWEST' | 'PRICE_ASC' | 'PRICE_DESC';
 
 export const CATEGORIES: readonly Category[] = ['APARTMENT', 'INDEPENDENT_HOUSE', 'PLOT', 'COMMERCIAL'];
@@ -17,11 +18,19 @@ export interface PropertySummary {
   priceRupees: number;
   coverImage: string | null;
   has360: boolean;
+  /** Made by TechQivik to show how a listing looks. It can't be enquired about. */
+  sample: boolean;
+  /** 0 when not stated, like areaSqft. */
+  bathrooms: number;
+  /** For a plot, the land. */
+  areaSqft: number;
+  possession: Possession | null;
 }
 
 export interface PropertyDetail extends PropertySummary {
   images: string[];
   panorama: string | null;
+  description: string;
 }
 
 export interface SearchFilter {
@@ -44,6 +53,26 @@ export const EMPTY_FILTER: SearchFilter = {
   maxRupees: null,
   sort: 'NEWEST',
 };
+
+/** The details that both backends send under the same names. Each may be missing. */
+export interface RawExtras {
+  sample?: boolean;
+  bathrooms?: number;
+  areaSqft?: number;
+  possession?: string;
+  description?: string;
+}
+
+export const extras = (raw: RawExtras) => ({
+  sample: raw.sample === true,
+  bathrooms: raw.bathrooms ?? 0,
+  areaSqft: raw.areaSqft ?? 0,
+  possession: (raw.possession === 'Ready to Move' ? 'READY' : raw.possession === 'Under Construction' ? 'UNDER_CONSTRUCTION' : null) as Possession | null,
+  description: raw.description ?? '',
+});
+
+/** The screens show a label instead of this prefix. */
+export const titleOf = (raw: { title: string; sample?: boolean }) => (raw.sample ? raw.title.replace(/^Sample:\s*/, '') : raw.title);
 
 export interface PropertyPage {
   items: PropertySummary[];
