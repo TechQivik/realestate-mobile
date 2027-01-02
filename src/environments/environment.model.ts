@@ -1,0 +1,13 @@
+export interface AppEnvironment {
+  production: boolean;
+  /** Server address without a trailing slash and without /api. */
+  apiOrigin: string;
+  /**
+   * Which backend contract to use.
+   * - 'legacy': the routes that are live today (/api/...). Missing features use marked stand-ins.
+   * - 'v1': the new routes (/api/v1/...): paging, single property, token refresh, saved homes.
+   */
+  apiMode: 'legacy' | 'v1';
+  /** Opened and shared from the app. The website has no page per property yet. */
+  websiteUrl: string;
+}

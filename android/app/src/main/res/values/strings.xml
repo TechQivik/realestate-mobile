@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TechQivik Realestate</string>
+    <string name="title_activity_main">TechQivik Realestate</string>
+    <string name="package_name">com.techqivik.realestate</string>
+    <string name="custom_url_scheme">com.techqivik.realestate</string>
+</resources>
