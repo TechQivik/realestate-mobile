@@ -2,8 +2,12 @@
   // The browser version that Cloudflare publishes from this repository.
   "name": "realestate-mobile",
   "compatibility_date": "2026-12-30",
+  // Cloudflare's project settings have no build command, so the build runs from here.
+  "build": { "command": "npm run build" },
   "assets": {
     "directory": "./www/browser",
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Needed for the preview of each pull request.
+  "previews": {}
 }
