@@ -2,7 +2,7 @@
 .head span { display: flex; gap: 4px; align-items: center; font-size: .875rem; font-weight: 600; }
 .head ion-icon { color: var(--ion-color-primary); font-size: 1.125rem; }
 .app-page { padding-top: 16px; }
-.hero { padding: 20px 16px 16px; border-radius: 20px; background: linear-gradient(90deg, #0b1f4bd9, #0b1f4b33 75%), url('/villa.svg') 70% 85% / cover #0b3f9e; color: #fff; }
+.hero { padding: 20px 16px 16px; border-radius: 20px; background: linear-gradient(90deg, #0b1f4be6 20%, #0b1f4b1a 85%), url('/villa.webp') 60% 35% / cover #0b1f4b; color: #fff; }
 .hero h1 { max-width: 9em; margin: 0; font-size: 1.625rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
 .hero p { max-width: 11em; margin: 8px 0 24px; font-size: .875rem; line-height: 1.5; }
 :host-context(html[lang='ta']) .hero h1 { font-size: 1.375rem; }

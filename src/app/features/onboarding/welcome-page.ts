@@ -8,8 +8,8 @@ import { I18n, Language } from '../../core/i18n/i18n';
   template: `
     <ion-content>
       <main>
-        <img class="logo" src="logo.png" alt="TechQivik" width="170" />
-        <img class="house" src="villa.svg" alt="" />
+        <img class="logo" src="logo-full.webp" alt="TechQIVIK. Powering the Digital Future in Real Estate" width="300" height="79" />
+        <img class="house" src="villa.webp" alt="" />
         <h1>{{ i18n.t('onboarding.title') }}</h1>
         <p>{{ i18n.t('onboarding.text') }}</p>
         <h2 id="language">{{ i18n.t('onboarding.language') }}</h2>
@@ -26,7 +26,7 @@ import { I18n, Language } from '../../core/i18n/i18n';
     ion-content { --background: linear-gradient(#fff 55%, #dbe9ff); }
     main { display: flex; flex-direction: column; justify-content: center; min-height: 100%; max-width: 480px; margin: 0 auto; padding: calc(24px + var(--ion-safe-area-top)) 24px calc(24px + var(--ion-safe-area-bottom)); text-align: center; }
     .logo { align-self: center; }
-    .house { width: 100%; margin: 24px 0; aspect-ratio: 3 / 2; object-fit: cover; object-position: 75% 100%; border-radius: 24px; }
+    .house { width: 100%; margin: 24px 0; aspect-ratio: 3 / 2; object-fit: cover; object-position: 60% 50%; border-radius: 24px; }
     h1 { margin: 0 0 8px; font-size: 1.75rem; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
     p { margin: 0 0 24px; color: var(--app-muted); line-height: 1.55; }
     h2 { margin: 0 0 10px; font-size: .9375rem; font-weight: 600; }
