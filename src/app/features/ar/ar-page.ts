@@ -1,5 +1,5 @@
 import { CUSTOM_ELEMENTS_SCHEMA, Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, ToastController } from '@ionic/angular';
 import type { ModelViewerElement } from '@google/model-viewer';
 import { environment } from '../../../environments/environment';
@@ -135,8 +135,10 @@ export class ArPage {
 /** Android's viewer shows only a blank error for a missing model. The published site answers unknown addresses with its start page. */
 async function isOnline(url: string): Promise<boolean> {
   try {
-    const reply = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(15_000) });
-    return reply.ok && !(reply.headers.get('content-type') ?? '').includes('text/html');
+    // The phone's own network code, because the web view refuses replies from other addresses.
+    const reply = await CapacitorHttp.request({ url, method: 'HEAD', connectTimeout: 15_000, readTimeout: 15_000 });
+    const type = Object.entries(reply.headers).find(([name]) => name.toLowerCase() === 'content-type')?.[1] ?? '';
+    return reply.status === 200 && !type.includes('text/html');
   } catch {
     return false;
   }
