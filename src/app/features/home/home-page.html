@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="head">
+      <img src="logo.webp" alt="TQ Real Estate" width="170" height="45" />
+      <span><ion-icon name="location-outline" aria-hidden="true" />{{ i18n.t('start.place') }}</span>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)"><ion-refresher-content /></ion-refresher>
+  <main class="app-page">
+    <section class="hero">
+      <h1>{{ i18n.t('start.title') }}</h1>
+      <p>{{ i18n.t('start.text') }}</p>
+      <form role="search" (submit)="find($event, place.value)">
+        <ion-icon name="search-outline" aria-hidden="true" />
+        <input #place type="search" enterkeyhint="search" autocomplete="off" [placeholder]="i18n.t('explore.search')" [attr.aria-label]="i18n.t('explore.search')" />
+        <button type="submit">{{ i18n.t('start.search') }}</button>
+      </form>
+    </section>
+
+    <div class="tiles">
+      @for (tile of tiles; track tile.label) {
+        <button type="button" class="app-card" (click)="open(tile)">
+          <ion-icon [name]="tile.icon" [style.color]="tile.color" [style.background]="tile.back" aria-hidden="true" />{{ i18n.t(tile.label) }}
+        </button>
+      }
+    </div>
+
+    @if (withTour(); as home) { <app-home-tour-banner [homeId]="home.id" /> }
+
+    @if (tours().length) {
+      <div class="heading"><h2>{{ i18n.t('start.look') }}</h2></div>
+      <div class="row">
+        @for (home of tours(); track home.id) { <app-home-card [home]="home" [tall]="true" /> }
+      </div>
+    }
+
+    @if (newest().length) {
+      <div class="heading">
+        <h2>{{ i18n.t('start.latest') }}</h2>
+        <button type="button" (click)="show({})">{{ i18n.t('start.seeAll') }}</button>
+      </div>
+      @if (latest.error(); as error) {
+        <p class="app-notice" role="status"><ion-icon name="cloud-offline-outline" aria-hidden="true" />{{ i18n.t(error.messageKey) }}</p>
+      }
+      @for (home of newest(); track home.id) { <app-home-card [home]="home" /> }
+    } @else if (latest.error(); as error) {
+      <app-state-message icon="cloud-offline-outline" [heading]="i18n.t(error.messageKey)" [action]="i18n.t('common.retry')" (act)="latest.load()" />
+    } @else if (!latest.homes()) {
+      <p class="wait"><ion-spinner [attr.aria-label]="i18n.t('common.loading')" /></p>
+    }
+  </main>
+</ion-content>

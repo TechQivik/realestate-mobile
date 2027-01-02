@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="head">
+      <div class="top">
+        <h1 class="app-title">{{ i18n.t('explore.title') }}</h1>
+        <div class="switch">
+          <button type="button" [attr.aria-pressed]="search.filter().transactionType === 'SALE'" (click)="setType('SALE')">{{ i18n.t('explore.buy') }}</button>
+          <button type="button" [attr.aria-pressed]="search.filter().transactionType === 'RENT'" (click)="setType('RENT')">{{ i18n.t('explore.rent') }}</button>
+        </div>
+      </div>
+      <div class="find">
+        <ion-searchbar
+          [value]="search.filter().locality" [debounce]="500" [placeholder]="i18n.t('explore.search')"
+          (ionInput)="setLocality($event)" (ionChange)="remember($event)" (ionFocus)="typing.set(true)" (ionBlur)="typing.set(false)" />
+        <ion-button class="filters" fill="outline" (click)="openFilters()" [attr.aria-label]="i18n.t('explore.filters')">
+          <ion-icon slot="icon-only" name="options-outline" aria-hidden="true" />
+          @if (search.activeFilters(); as active) { <span class="badge">{{ active }}</span> }
+        </ion-button>
+      </div>
+      <div class="kinds" role="group" [attr.aria-label]="i18n.t('filter.type')">
+        <button type="button" class="chip" [attr.aria-pressed]="!search.filter().categories.length" (click)="setKind(null)">{{ i18n.t('explore.all') }}</button>
+        @for (category of categories; track category) {
+          <button type="button" class="chip" [attr.aria-pressed]="search.filter().categories.includes(category)" (click)="setKind(category)">{{ kindLabel(category) }}</button>
+        }
+      </div>
+      @if (typing() && !search.filter().locality && search.recent().length) {
+        <div class="chips" role="group" [attr.aria-label]="i18n.t('explore.recent')">
+          @for (place of search.recent(); track place) {
+            <!-- pointerdown, because the search box loses focus before a click arrives -->
+            <button type="button" class="chip" (pointerdown)="useRecent(place)" (click)="useRecent(place)"><ion-icon name="time-outline" aria-hidden="true" /> {{ place }}</button>
+          }
+        </div>
+      }
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)"><ion-refresher-content /></ion-refresher>
+  <main class="app-page">
+    @if (search.loading()) {
+      <p class="count" role="status">{{ i18n.t('common.loading') }}</p>
+      @for (n of [1, 2, 3]; track n) {
+        <div class="skeleton" aria-hidden="true">
+          <ion-skeleton-text animated class="picture" /><ion-skeleton-text animated style="width: 40%" /><ion-skeleton-text animated style="width: 75%" />
+        </div>
+      }
+    } @else if (!search.homes().length) {
+      @if (search.error(); as error) {
+        <app-state-message icon="cloud-offline-outline" [heading]="i18n.t(error.messageKey)" [action]="i18n.t('common.retry')" (act)="search.reload()" />
+      } @else {
+        <app-state-message icon="search-outline" [heading]="i18n.t('explore.empty')" [text]="i18n.t('explore.emptyText')" [action]="i18n.t('explore.clear')" (act)="clear()" />
+      }
+    } @else {
+      @if (search.savedCopyFrom(); as time) {
+        <p class="app-notice" role="status"><ion-icon name="cloud-offline-outline" aria-hidden="true" />{{ i18n.t('explore.savedCopy', { time: i18n.dateTime(time) }) }}</p>
+      } @else if (count()) {
+        <p class="count" role="status">{{ count() }}</p>
+      }
+      @for (home of search.homes(); track home.id) { <app-home-card [home]="home" /> }
+      @if (search.error() && !search.savedCopyFrom()) {
+        <app-state-message icon="cloud-offline-outline" [heading]="i18n.t('explore.loadMoreFailed')" [action]="i18n.t('common.retry')" (act)="retryMore()" />
+      }
+      <ion-infinite-scroll [disabled]="!search.hasMore() || !!search.error()" (ionInfinite)="more($event)"><ion-infinite-scroll-content /></ion-infinite-scroll>
+    }
+  </main>
+</ion-content>

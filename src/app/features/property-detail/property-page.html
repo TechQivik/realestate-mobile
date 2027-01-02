@@ -1,0 +1,96 @@
+<ion-header [class.over]="home()">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/explore" text="" [attr.aria-label]="i18n.t('common.back')" /></ion-buttons>
+    @if (home(); as home) {
+      <ion-buttons slot="end">
+        <ion-button (click)="share(home)" [attr.aria-label]="i18n.t('home.share')"><ion-icon slot="icon-only" name="share-social-outline" /></ion-button>
+        <ion-button color="danger" (click)="toggleSaved(home)" [attr.aria-label]="i18n.t(saved() ? 'home.unsave' : 'home.save')">
+          <ion-icon slot="icon-only" [name]="saved() ? 'heart' : 'heart-outline'" />
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  @if (home(); as home) {
+    <div class="gallery">
+      @if (home.images.length) {
+        <div class="strip" tabindex="0" (scroll)="scrolled($event)">
+          @for (image of home.images; track $index) {
+            <app-photo [src]="image" [alt]="home.title + '. ' + i18n.t('home.photo', { number: $index + 1, count: home.images.length })" />
+          }
+        </div>
+        @if (home.has360 && home.panorama) {
+          <button type="button" class="look" (click)="openTour()"><ion-icon name="scan-outline" aria-hidden="true" />{{ i18n.t('home.tour') }}</button>
+        }
+        @if (home.images.length > 1) { <span class="counter">{{ photo() + 1 }} / {{ home.images.length }}</span> }
+      } @else {
+        <app-photo [src]="null" />
+      }
+    </div>
+
+    <main class="app-page">
+      @if (error(); as error) {
+        <p class="app-notice" role="status"><ion-icon name="cloud-offline-outline" aria-hidden="true" />{{ i18n.t(error.kind === 'offline' ? 'home.offlineCopy' : error.messageKey) }}</p>
+      }
+      @if (home.sample) { <p class="app-notice"><ion-icon name="alert-circle-outline" aria-hidden="true" />{{ i18n.t('home.sampleText') }}</p> }
+      <div class="first">
+        <p class="price">{{ i18n.price(home) }}</p>
+        <span class="tag">{{ i18n.t(home.transactionType === 'RENT' ? 'home.forRent' : 'home.forSale') }}</span>
+      </div>
+      <h1 class="app-title">{{ home.title }}</h1>
+      <p class="place app-muted"><ion-icon name="location-outline" aria-hidden="true" />{{ home.locality }}{{ category() ? ' · ' + category() : '' }}</p>
+
+      @if (enquired(); as sent) {
+        <p class="sent"><ion-icon name="checkmark-circle-outline" aria-hidden="true" />{{ i18n.t('home.enquired', { date: i18n.date(sent.createdAt) }) }}</p>
+      }
+
+      @if (home.bedrooms || home.bathrooms || home.areaSqft || home.possession) {
+        <dl class="app-card">
+          @if (home.bedrooms) { <div><ion-icon name="bed-outline" aria-hidden="true" /><dt>{{ i18n.t('filter.bedrooms') }}</dt><dd>{{ home.bedrooms }}</dd></div> }
+          @if (home.bathrooms) { <div><ion-icon name="water-outline" aria-hidden="true" /><dt>{{ i18n.t('home.baths') }}</dt><dd>{{ home.bathrooms }}</dd></div> }
+          @if (home.areaSqft) { <div><ion-icon name="expand-outline" aria-hidden="true" /><dt>{{ i18n.t('home.area') }}</dt><dd>{{ i18n.count(home.areaSqft) }}</dd></div> }
+          @if (home.possession) { <div><ion-icon name="checkmark-circle-outline" aria-hidden="true" /><dt>{{ i18n.t('home.status') }}</dt><dd>{{ i18n.t(home.possession === 'READY' ? 'home.ready' : 'home.building') }}</dd></div> }
+        </dl>
+      }
+
+      <div class="experiences">
+        @if (home.has360) {
+          <button type="button" class="tour" [disabled]="!home.panorama" (click)="openTour()"><ion-icon name="scan-outline" aria-hidden="true" />{{ i18n.t('home.tour') }}</button>
+        }
+        <button type="button" (click)="openMap(home)"><ion-icon name="navigate-outline" aria-hidden="true" />{{ i18n.t('home.map') }}</button>
+      </div>
+
+      @if (home.description) {
+        <section class="app-card">
+          <h2>{{ i18n.t('home.about') }}</h2>
+          <p class="app-muted about">{{ home.description }}</p>
+        </section>
+      }
+
+      @if (!home.sample) {
+        <section class="app-card">
+          <h2>{{ i18n.t('home.approved') }}</h2>
+          <p class="app-muted">{{ i18n.t('home.approvedText') }}</p>
+        </section>
+      }
+    </main>
+  } @else if (loading()) {
+    <div class="wait"><ion-spinner [attr.aria-label]="i18n.t('common.loading')" /></div>
+  } @else if (error(); as error) {
+    @if (error.kind === 'notFound') {
+      <app-state-message icon="home-outline" [heading]="i18n.t('home.gone')" [text]="i18n.t('home.goneText')" [action]="i18n.t('home.backToSearch')" (act)="back()" />
+    } @else {
+      <app-state-message icon="cloud-offline-outline" [heading]="i18n.t(error.messageKey)" [action]="i18n.t('common.retry')" (act)="load()" />
+    }
+  }
+</ion-content>
+
+@if (home(); as home) {
+  @if (!home.sample) {
+    <ion-footer id="actions">
+      <ion-toolbar><div class="bar"><ion-button expand="block" (click)="enquire(home)">{{ i18n.t('home.enquire') }}</ion-button></div></ion-toolbar>
+    </ion-footer>
+  }
+}
