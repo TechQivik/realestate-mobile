@@ -31,6 +31,21 @@ npx cap open ios       # a Mac with Xcode 27 or newer
 
 Cloudflare builds this repository and publishes the browser version when `main` changes (`wrangler.jsonc`). It uses the production settings. `worker/index.js` passes its `/api` calls on to the backend, so the browser only talks to one address. Preview builds do the same, so they also use the **live** backend.
 
+## 360°, VR and AR
+
+| | What it does | Needs |
+|---|---|---|
+| 360° | Drag, zoom or move the phone to look around. Blue signs lead to linked rooms. | A full 360° photo (equirectangular, twice as wide as high) |
+| VR | One picture for each eye, for a phone viewer such as Cardboard. Looking at a sign for two seconds walks there. | A phone with motion sensors |
+| AR | Places real-size furniture in the buyer's room. Falls back to turning the 3D model on the screen. | Android: an ARCore phone with the Google app. iPhone: AR Quick Look |
+| Floor plan | A 3D model of the home with a button for each room. | A GLB model |
+
+A real listing has one 360° photo today, because the backend stores no linked rooms, floor plans or 3D models. `tourOf()` in `src/app/features/tour/tour.ts` is the one place to map them once it does.
+
+The sample flat (`/sample`) and the furniture are made up, and the app says so. `dev/sample-home/build.py` makes them.
+
+On Android, Google's AR viewer downloads the furniture from `publicUrl` in `src/environments`, so AR works there only after Cloudflare has published `public/sample`. On iPhone the models are inside the app.
+
 ## Two backends, one switch
 
 Screens only use `BuyerApi` (`src/app/core/api/buyer-api.ts`). `apiMode` in `src/environments` picks the version behind it:
@@ -57,4 +72,4 @@ After `/api/v1` is deployed, set `apiMode: 'v1'` in `environment.prod.ts`. Then 
 
 The earlier app's tools (AI assistant, EMI comparison, rental ROI, RERA check, Home Fit and Post property) were dropped on purpose. The website has them.
 
-Phone OTP login (needs an SMS provider), chat, visits, map search, comparing homes, push notifications, linked 360° rooms, VR and AR. Shared links open the website's front page, because the website has no page per property.
+Phone OTP login (needs an SMS provider), chat, visits, map search, comparing homes, push notifications, linked rooms, floor plans and 3D models for real listings. Shared links open the website's front page, because the website has no page per property.

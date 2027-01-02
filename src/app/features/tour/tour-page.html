@@ -1,0 +1,78 @@
+@if (!inVr()) {
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-buttons slot="start"><ion-back-button [defaultHref]="backTo()" text="" [attr.aria-label]="i18n.t('common.back')" /></ion-buttons>
+      <ion-title>{{ heading() }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+}
+<ion-content [scrollY]="false">
+  <div class="page" [class.vr]="inVr()">
+    <div class="view">
+      @if (failed()) {
+        <app-state-message icon="alert-circle-outline" [heading]="i18n.t('tour.failed')" [action]="i18n.t('tour.photos')" (act)="back()" />
+      } @else {
+        <div #stage class="stage" [attr.aria-label]="heading()"></div>
+        @if (loading()) {
+          <div class="wait" role="status"><ion-spinner color="light" /><span>{{ i18n.t('common.loading') }} {{ progress() ? progress() + '%' : '' }}</span></div>
+        }
+        @if (!inVr() && tab() === '360') {
+          <div class="notes">
+            @if (tour()?.sample) { <p>{{ i18n.t('tour.sample') }}</p> } @else if (title()) { <p>{{ title() }}</p> }
+            @if (partial()) { <p class="warn" role="status">{{ i18n.t('tour.notFull') }}</p> }
+          </div>
+          <div class="tools">
+            <button type="button" (click)="zoom(25)" [attr.aria-label]="i18n.t('tour.zoomIn')"><ion-icon name="add-outline" aria-hidden="true" /></button>
+            <button type="button" (click)="zoom(-25)" [attr.aria-label]="i18n.t('tour.zoomOut')"><ion-icon name="remove-outline" aria-hidden="true" /></button>
+            <button type="button" (click)="toggleMotion()" [attr.aria-pressed]="moving()" [attr.aria-label]="i18n.t('tour.motion')"><ion-icon name="phone-portrait-outline" aria-hidden="true" /></button>
+          </div>
+          @if (!loading()) { <p class="hint">{{ i18n.t('tour.hint') }}</p> }
+        }
+      }
+      @if (!inVr() && tab() === 'vr' && !failed()) {
+        <section class="cover intro">
+          <ion-icon name="glasses-outline" aria-hidden="true" />
+          <h2>{{ i18n.t('vr.title') }}</h2>
+          <p>{{ i18n.t('vr.text') }}</p>
+          @if (scene()?.links?.length) { <p>{{ i18n.t('vr.walk') }}</p> }
+          <p>{{ i18n.t('vr.leave') }}</p>
+          <ion-button class="start" [disabled]="loading()" (click)="startVr()"><ion-icon slot="start" name="play" aria-hidden="true" />{{ i18n.t('vr.start') }}</ion-button>
+        </section>
+      }
+      @if (!inVr() && tab() === 'plan') {
+        <section class="cover plan">
+          @if (tour()?.plan; as plan) {
+            <model-viewer [attr.src]="plan.model" camera-controls touch-action="none" camera-orbit="0deg 32deg 105%" max-camera-orbit="auto 80deg auto" shadow-intensity="0.6" interaction-prompt="none" [attr.alt]="i18n.t('tour.tabPlan')">
+              @for (room of plan.rooms; track room.scene) {
+                <button type="button" [attr.slot]="'hotspot-' + room.scene" [attr.data-position]="room.position" (click)="go(room.scene)">{{ label(room.scene) }}</button>
+              }
+            </model-viewer>
+            <p class="hint dark">{{ i18n.t('tour.planHint') }}</p>
+          } @else {
+            <app-state-message icon="grid-outline" [heading]="i18n.t('tour.noPlan')" [text]="i18n.t('tour.noPlanText')" [action]="i18n.t('tour.seeSample')" (act)="openSample()" />
+          }
+        </section>
+      }
+    </div>
+
+    @if (!inVr()) {
+      <footer>
+        @if (tour(); as tour) {
+          @if (tour.scenes.length > 1 && tab() !== 'plan') {
+            <div class="rooms" role="group" [attr.aria-label]="i18n.t('tour.rooms')">
+              @for (room of tour.scenes; track room.id) {
+                <button type="button" [attr.aria-pressed]="room === scene()" (click)="go(room.id)"><img [src]="room.thumbnail" alt="" /><span>{{ i18n.t(room.label) }}</span></button>
+              }
+            </div>
+          }
+        }
+        <div class="tabs" role="group" [attr.aria-label]="i18n.t('tour.tabs')">
+          <button type="button" [attr.aria-pressed]="tab() === '360'" (click)="choose('360')"><ion-icon name="scan-outline" aria-hidden="true" />{{ i18n.t('tour.tab360') }}</button>
+          <button type="button" aria-pressed="false" (click)="openAr()"><ion-icon name="cube-outline" aria-hidden="true" />{{ i18n.t('tour.tabAr') }}</button>
+          <button type="button" [attr.aria-pressed]="tab() === 'vr'" (click)="choose('vr')"><ion-icon name="glasses-outline" aria-hidden="true" />{{ i18n.t('tour.tabVr') }}</button>
+          <button type="button" [attr.aria-pressed]="tab() === 'plan'" (click)="choose('plan')"><ion-icon name="grid-outline" aria-hidden="true" />{{ i18n.t('tour.tabPlan') }}</button>
+        </div>
+      </footer>
+    }
+  </div>
+</ion-content>

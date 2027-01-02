@@ -48,7 +48,9 @@
       <div class="experiences">
         @if (home.has360) {
           <button type="button" class="tour" [disabled]="!home.panorama" (click)="openTour()"><ion-icon name="scan-outline" aria-hidden="true" />{{ i18n.t('home.tour') }}</button>
+          <button type="button" [disabled]="!home.panorama" (click)="openTour('vr')"><ion-icon name="glasses-outline" aria-hidden="true" />{{ i18n.t('vr.title') }}</button>
         }
+        <button type="button" (click)="openAr()"><ion-icon name="cube-outline" aria-hidden="true" />{{ i18n.t('ar.title') }}</button>
         <button type="button" (click)="openMap(home)"><ion-icon name="navigate-outline" aria-hidden="true" />{{ i18n.t('home.map') }}</button>
       </div>
 

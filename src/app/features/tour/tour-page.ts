@@ -1,85 +1,83 @@
-import { Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
-import { IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonSpinner, IonTitle, IonToolbar, NavController } from '@ionic/angular';
-import type { Viewer } from '@photo-sphere-viewer/core';
-import type { GyroscopePlugin as Gyroscope } from '@photo-sphere-viewer/gyroscope-plugin';
+import { CUSTOM_ELEMENTS_SCHEMA, Component, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
+import { IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonSpinner, IonTitle, IonToolbar, NavController, ToastController } from '@ionic/angular';
 import { I18n } from '../../core/i18n/i18n';
+import { Immersive } from '../../core/native/immersive';
 import { PropertyStore } from '../../core/property-store';
 import { StateMessage } from '../../shared/state-message';
+import { SAMPLE_TOUR, Scene, Tour, tourOf } from './tour';
+import { TourStage } from './tour-stage';
 
-/** One 360 degree picture per home. Linked rooms need the tour endpoints of a later phase. */
+type Mode = '360' | 'vr' | 'plan';
+
+/** One home in 360 degrees, in VR and as a floor plan. Without an id it shows the sample flat. */
 @Component({
   selector: 'app-tour-page',
   imports: [IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonSpinner, IonTitle, IonToolbar, StateMessage],
-  template: `
-    <ion-header>
-      <ion-toolbar color="primary">
-        <ion-buttons slot="start"><ion-back-button [defaultHref]="'/property/' + id()" text="" [attr.aria-label]="i18n.t('common.back')" /></ion-buttons>
-        <ion-title>{{ title() || i18n.t('tour.title') }}</ion-title>
-        @if (motion()) {
-          <ion-buttons slot="end">
-            <ion-button (click)="toggleMotion()" [attr.aria-pressed]="moving()" [attr.aria-label]="i18n.t('tour.motion')" [class.on]="moving()"><ion-icon slot="icon-only" name="phone-portrait-outline" /></ion-button>
-          </ion-buttons>
-        }
-      </ion-toolbar>
-    </ion-header>
-    <ion-content [scrollY]="false">
-      @if (failed()) {
-        <app-state-message icon="alert-circle-outline" [heading]="i18n.t('tour.failed')" [action]="i18n.t('tour.photos')" (act)="back()" />
-      } @else {
-        <div #stage class="stage"></div>
-        @if (ready()) { <p class="hint">{{ i18n.t('tour.hint') }}</p> }
-        @else { <div class="wait"><ion-spinner color="light" [attr.aria-label]="i18n.t('common.loading')" /></div> }
-      }
-    </ion-content>
-  `,
-  styles: `
-    ion-content { --background: #0b1f4b; }
-    .stage { position: absolute; inset: 0; }
-    .wait { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-    .hint { position: absolute; right: 16px; bottom: calc(24px + var(--ion-safe-area-bottom)); left: 16px; margin: 0 auto; width: fit-content; padding: 8px 14px; border-radius: 8px; background: #0b1f4be0; color: #fff; text-align: center; pointer-events: none; }
-    .on { --background: var(--app-accent); --color: #241b16; }
-    app-state-message { color: #fff; --app-muted: #cfe0ff; --ion-color-primary: var(--app-accent); }
-  `,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  templateUrl: './tour-page.html',
+  styleUrl: './tour-page.scss',
 })
 export class TourPage {
   protected readonly i18n = inject(I18n);
   private readonly properties = inject(PropertyStore);
   private readonly nav = inject(NavController);
-  private readonly stage = viewChild<ElementRef<HTMLElement>>('stage');
+  private readonly toasts = inject(ToastController);
+  private readonly container = viewChild<ElementRef<HTMLElement>>('stage');
 
-  readonly id = input.required<string>();
+  /** From the route. */
+  readonly id = input<string>();
+  readonly mode = input<string>();
+
   protected readonly title = signal('');
-  protected readonly ready = signal(false);
+  protected readonly tour = signal<Tour | null>(null);
+  protected readonly scene = signal<Scene | null>(null);
+  protected readonly tab = signal<Mode>('360');
+  protected readonly loading = signal(true);
+  protected readonly progress = signal(0);
   protected readonly failed = signal(false);
-  /** The phone has motion sensors. */
+  protected readonly partial = signal(false);
   protected readonly motion = signal(false);
   protected readonly moving = signal(false);
+  protected readonly inVr = signal(false);
+  protected readonly backTo = computed(() => (this.id() ? `/property/${this.id()}` : '/tabs/home'));
+  protected readonly heading = computed(() =>
+    this.i18n.t(this.tab() === 'vr' ? 'vr.title' : this.tab() === 'plan' ? 'tour.tabPlan' : 'tour.title'));
 
-  private viewer: Viewer | null = null;
-  private gyroscope: Gyroscope | null = null;
+  private stage: TourStage | null = null;
   private open = false;
+
+  constructor() {
+    effect(() => {
+      this.i18n.language();
+      if (!this.loading()) this.stage?.drawSigns();
+    });
+  }
 
   async ionViewDidEnter(): Promise<void> {
     this.open = true;
+    if (this.mode() === 'vr') this.tab.set('vr');
     try {
-      const home = (await this.properties.cached(this.id())) ?? (await this.properties.fetch(this.id()));
-      this.title.set(home.title);
-      if (!home.panorama) throw new Error('No panorama');
-      // The 3D code is large, so it loads only here.
-      const [{ Viewer }, { GyroscopePlugin }] = await Promise.all([
-        import('@photo-sphere-viewer/core'),
-        import('@photo-sphere-viewer/gyroscope-plugin'),
-      ]);
-      const container = this.stage()?.nativeElement;
-      if (!this.open || !container) return;
-      const viewer = new Viewer({ container, panorama: home.panorama, navbar: false, defaultZoomLvl: 10, loadingTxt: '', plugins: [GyroscopePlugin] });
-      this.viewer = viewer;
-      viewer.addEventListener('ready', () => this.ready.set(true), { once: true });
-      viewer.addEventListener('panorama-error', () => this.fail());
-      const gyroscope = viewer.getPlugin<Gyroscope>(GyroscopePlugin);
-      this.gyroscope = gyroscope;
-      gyroscope.addEventListener('gyroscope-updated', ({ gyroscopeEnabled }) => this.moving.set(gyroscopeEnabled));
-      this.motion.set(await gyroscope.isSupported());
+      const tour = await this.findTour();
+      const container = this.container()?.nativeElement;
+      if (!tour || !container) throw new Error('No 360 picture');
+      if (!this.open) return;
+      const scene = this.scene() ?? tour.scenes[0];
+      this.tour.set(tour);
+      this.scene.set(scene);
+      const stage = await TourStage.open(container, scene, {
+        texts: { leave: this.i18n.t('vr.leave'), rotate: this.i18n.t('vr.rotate'), rotateHint: this.i18n.t('vr.rotateHint') },
+        label: (link) => this.label(link.to),
+        walk: (link) => void this.go(link.to, true),
+        progress: (percent) => this.progress.set(percent),
+        motion: (on) => this.moving.set(on),
+        vr: (on) => this.vrChanged(on),
+        partial: () => this.partial.set(true),
+      });
+      if (!this.open) return stage.close();
+      this.stage = stage;
+      this.loading.set(false);
+      this.motion.set(await stage.hasMotion());
     } catch {
       this.fail();
     }
@@ -87,23 +85,89 @@ export class TourPage {
 
   ionViewWillLeave(): void {
     this.open = false;
-    this.viewer?.destroy();
-    this.viewer = null;
+    if (this.inVr()) this.vrChanged(false);
+    this.stage?.close();
+    this.stage = null;
+    this.loading.set(true);
   }
 
-  /** Only on a tap: iOS asks for permission here. Dragging keeps working when it is refused. */
+  protected label(sceneId: string): string {
+    const scene = this.tour()?.scenes.find((s) => s.id === sceneId);
+    return scene ? this.i18n.t(scene.label) : '';
+  }
+
+  protected async go(sceneId: string, keepView = false): Promise<void> {
+    const scene = this.tour()?.scenes.find((s) => s.id === sceneId);
+    this.tab.update((tab) => (tab === 'plan' ? '360' : tab));
+    if (!scene || !this.stage || this.loading() || scene === this.scene()) return;
+    this.loading.set(true);
+    this.progress.set(0);
+    try {
+      await this.stage.show(scene, keepView);
+      this.scene.set(scene);
+      this.loading.set(false);
+    } catch {
+      if (this.open) this.fail();
+    }
+  }
+
+  protected async choose(tab: Mode): Promise<void> {
+    if (tab === 'plan' && this.tour()?.plan) await import('@google/model-viewer');
+    this.tab.set(tab);
+  }
+
+  protected openAr(): void {
+    void this.nav.navigateForward('/ar/sofa');
+  }
+
+  protected openSample(): void {
+    void this.nav.navigateForward('/sample');
+  }
+
   protected toggleMotion(): void {
-    void this.gyroscope?.toggle();
+    if (this.motion()) this.stage?.toggleMotion();
+    else void this.toast(this.i18n.t('tour.noMotion'));
+  }
+
+  protected zoom(step: number): void {
+    this.stage?.zoom(step);
+  }
+
+  protected async startVr(): Promise<void> {
+    if (!this.stage || !this.motion()) return this.toast(this.i18n.t('vr.needsPhone'));
+    try {
+      await this.stage.startVr();
+    } catch {
+      await this.toast(this.i18n.t('vr.needsPhone'));
+    }
   }
 
   protected back(): void {
-    void this.nav.navigateBack(['/property', this.id()]);
+    void this.nav.navigateBack(this.backTo());
+  }
+
+  private async findTour(): Promise<Tour | null> {
+    const id = this.id();
+    if (!id) return SAMPLE_TOUR;
+    const home = (await this.properties.cached(id)) ?? (await this.properties.fetch(id));
+    this.title.set(home.title);
+    return tourOf(home);
+  }
+
+  private vrChanged(on: boolean): void {
+    this.inVr.set(on);
+    if (Capacitor.isNativePlatform()) void Immersive.setVrMode({ on }).catch(() => undefined);
   }
 
   private fail(): void {
-    this.viewer?.destroy();
-    this.viewer = null;
+    this.stage?.close();
+    this.stage = null;
+    this.loading.set(false);
     this.motion.set(false);
     this.failed.set(true);
+  }
+
+  private async toast(message: string): Promise<void> {
+    await (await this.toasts.create({ message, duration: 4000, position: 'top' })).present();
   }
 }

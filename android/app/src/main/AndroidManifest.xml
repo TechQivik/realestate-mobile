@@ -29,6 +29,11 @@
         </provider>
     </application>
 
+    <!-- Lets the app see Google's Scene Viewer, which shows furniture in AR. -->
+    <queries>
+        <package android:name="com.google.android.googlequicksearchbox" />
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

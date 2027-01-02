@@ -1,14 +1,20 @@
 import { addIcons } from 'ionicons';
 import {
-  alertCircleOutline, appsOutline, bedOutline, businessOutline, keyOutline, locationOutline, navigateOutline, pricetagOutline, sparklesOutline, storefrontOutline, chevronForward, arrowBack, chatbubbleEllipsesOutline, checkmarkCircleOutline, closeOutline, cloudOfflineOutline, heart,
-  heartOutline, homeOutline, logOutOutline, mapOutline, openOutline, optionsOutline, personOutline, phonePortraitOutline,
+  addOutline, alertCircleOutline, appsOutline, arrowBack, bedOutline, businessOutline, chatbubbleEllipsesOutline,
+  checkmarkCircleOutline, chevronForward, closeOutline, cloudOfflineOutline, cubeOutline, glassesOutline, gridOutline,
+  heart, heartOutline, homeOutline, keyOutline, locationOutline, logOutOutline, mapOutline, navigateOutline,
+  openOutline, optionsOutline, personOutline, phonePortraitOutline, play, pricetagOutline, removeOutline,
+  sparklesOutline, storefrontOutline,
   scanOutline, searchOutline, shareSocialOutline, timeOutline,
 } from 'ionicons/icons';
 
 export function registerIcons(): void {
   addIcons({
-    alertCircleOutline, appsOutline, bedOutline, businessOutline, keyOutline, locationOutline, navigateOutline, pricetagOutline, sparklesOutline, storefrontOutline, chevronForward, arrowBack, chatbubbleEllipsesOutline, checkmarkCircleOutline, closeOutline, cloudOfflineOutline, heart,
-    heartOutline, homeOutline, logOutOutline, mapOutline, openOutline, optionsOutline, personOutline, phonePortraitOutline,
+    addOutline, alertCircleOutline, appsOutline, arrowBack, bedOutline, businessOutline, chatbubbleEllipsesOutline,
+    checkmarkCircleOutline, chevronForward, closeOutline, cloudOfflineOutline, cubeOutline, glassesOutline, gridOutline,
+    heart, heartOutline, homeOutline, keyOutline, locationOutline, logOutOutline, mapOutline, navigateOutline,
+    openOutline, optionsOutline, personOutline, phonePortraitOutline, play, pricetagOutline, removeOutline,
+    sparklesOutline, storefrontOutline,
     scanOutline, searchOutline, shareSocialOutline, timeOutline,
   });
 }

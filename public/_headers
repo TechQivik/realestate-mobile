@@ -1,0 +1,3 @@
+# The installed app runs on another address, and checks that a 3D model is online before it opens AR.
+/sample/*
+  Access-Control-Allow-Origin: *

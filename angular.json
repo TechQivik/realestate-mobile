@@ -31,7 +31,8 @@
             ],
             "styles": [
               "src/theme/theme.scss",
-              "node_modules/@photo-sphere-viewer/core/index.css"
+              "node_modules/@photo-sphere-viewer/core/index.css",
+              "node_modules/@photo-sphere-viewer/markers-plugin/index.css"
             ],
             "outputPath": "www"
           },

@@ -1,0 +1,42 @@
+.page { display: flex; flex-direction: column; height: 100%; }
+.view { position: relative; flex: 1; min-height: 0; background: var(--app-navy, #0b1f4b); }
+.vr .view { background: #000; }
+.stage, .cover { position: absolute; inset: 0; }
+.wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: #fff; pointer-events: none; }
+.notes { position: absolute; top: 12px; left: 12px; right: 72px; display: grid; gap: 8px; justify-items: start; pointer-events: none; }
+.notes p, .hint { margin: 0; padding: 6px 12px; border-radius: 12px; background: #0b1f4bd9; color: #fff; font-size: .875rem; line-height: 1.4; }
+.notes .warn { background: #fff3e2; color: #5b3300; }
+.hint { position: absolute; bottom: 12px; left: 16px; right: 16px; width: fit-content; margin: 0 auto; text-align: center; pointer-events: none; }
+.tools { position: absolute; top: 12px; right: 12px; display: grid; gap: 8px; }
+.tools button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--ion-color-primary); font-size: 1.5rem; }
+.tools [aria-pressed='true'] { background: var(--ion-color-primary); color: #fff; }
+
+.intro { display: grid; align-content: safe center; justify-items: center; gap: 12px; padding: 24px; overflow-y: auto; background: #0b1f4bc4; color: #fff; text-align: center; }
+.intro > ion-icon { font-size: 4rem; }
+.intro h2 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.intro p { margin: 0; max-width: 34ch; line-height: 1.5; }
+.start { margin-top: 8px; min-width: 200px; }
+
+.plan { background: linear-gradient(#fff, var(--app-sky, #eaf2ff)); }
+.plan model-viewer { width: 100%; height: 100%; --progress-bar-color: var(--ion-color-primary); }
+.plan button { min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--ion-color-primary); color: #fff; font: inherit; font-size: .8125rem; font-weight: 600; }
+
+footer { display: grid; gap: 12px; padding: 12px 12px calc(12px + var(--ion-safe-area-bottom)); background: #fff; }
+.rooms { display: flex; align-items: flex-start; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.rooms button { flex: 1 0 84px; padding: 0; background: none; color: var(--app-muted); font: inherit; font-size: .75rem; line-height: 1.3; }
+.rooms img { display: block; width: 100%; height: 56px; margin-bottom: 4px; border: 2px solid transparent; border-radius: 12px; object-fit: cover; }
+.rooms [aria-pressed='true'] { color: var(--ion-color-primary); font-weight: 600; }
+.rooms [aria-pressed='true'] img { border-color: var(--ion-color-primary); }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.tabs button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 60px; padding: 4px; border-radius: 14px; background: none; color: var(--app-navy, #0b1f4b); font: inherit; font-size: .8125rem; font-weight: 600; }
+.tabs ion-icon { font-size: 1.5rem; }
+.tabs [aria-pressed='true'] { background: var(--ion-color-primary); color: #fff; }
+
+/* A phone held sideways. */
+@media (max-height: 500px) {
+  .rooms { display: none; }
+  .tabs button { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; }
+  .intro { gap: 8px; padding: 12px 24px; }
+  .intro > ion-icon, .intro h2 { display: none; }
+  .intro p { max-width: 70ch; }
+}

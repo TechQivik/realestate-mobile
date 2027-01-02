@@ -32,9 +32,12 @@
     "@capacitor/preferences": "^9.0.3",
     "@capacitor/share": "^9.0.3",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "@google/model-viewer": "^4.4.0",
     "@ionic/angular": "^9.1.2",
     "@photo-sphere-viewer/core": "^5.15.1",
     "@photo-sphere-viewer/gyroscope-plugin": "^5.15.1",
+    "@photo-sphere-viewer/markers-plugin": "^5.15.1",
+    "@photo-sphere-viewer/stereo-plugin": "^5.15.1",
     "ionicons": "^8.1.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
@@ -51,5 +54,8 @@
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
   },
-  "description": "TechQivik real estate buyer app for Android and iOS"
+  "description": "TechQivik real estate buyer app for Android and iOS",
+  "overrides": {
+    "three": "^0.185.1"
+  }
 }

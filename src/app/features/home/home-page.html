@@ -28,7 +28,7 @@
       }
     </div>
 
-    @if (withTour(); as home) { <app-home-tour-banner [homeId]="home.id" /> }
+    <app-home-tour-banner />
 
     @if (newest().length) {
       <div class="heading">
