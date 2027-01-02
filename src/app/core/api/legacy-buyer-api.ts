@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ApiError } from './api-error';
 import { BuyerApi, PAGE_SIZE } from './buyer-api';
-import { Category, EMPTY_FILTER, PropertyDetail, PropertyPage, PropertySummary, SearchFilter, Session } from './models';
+import { Category, EMPTY_FILTER, PropertyDetail, PropertyPage, PropertySummary, RawExtras, SearchFilter, Session, extras, titleOf } from './models';
 
 const LAKH = 100_000;
 /** The server never returns more than this many homes, and does not say when it cut the list. */
@@ -14,7 +14,7 @@ const TO_LEGACY: Record<Category, string> = {
   COMMERCIAL: 'Commercial',
 };
 
-export interface RawProperty {
+export interface RawProperty extends RawExtras {
   _id: string;
   title: string;
   area: string;
@@ -32,7 +32,7 @@ export function fromLegacy(raw: RawProperty): PropertyDetail {
   const category = (Object.keys(TO_LEGACY) as Category[]).find((key) => TO_LEGACY[key] === raw.type);
   return {
     id: raw._id,
-    title: raw.title,
+    title: titleOf(raw),
     locality: raw.area,
     category: category ?? null,
     transactionType: rent ? 'RENT' : 'SALE',
@@ -42,6 +42,7 @@ export function fromLegacy(raw: RawProperty): PropertyDetail {
     has360: Boolean(raw.panorama),
     images: raw.images ?? [],
     panorama: raw.panorama || null,
+    ...extras(raw),
   };
 }
 

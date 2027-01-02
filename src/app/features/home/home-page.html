@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar>
     <div class="head">
-      <img src="logo.webp" alt="TechQIVIK Real Estate" width="170" height="45" />
+      <img src="logo.webp" alt="TQ Real Estate" width="170" height="45" />
       <span><ion-icon name="location-outline" aria-hidden="true" />{{ i18n.t('start.place') }}</span>
     </div>
   </ion-toolbar>
@@ -29,6 +29,13 @@
     </div>
 
     @if (withTour(); as home) { <app-home-tour-banner [homeId]="home.id" /> }
+
+    @if (tours().length) {
+      <div class="heading"><h2>{{ i18n.t('start.look') }}</h2></div>
+      <div class="row">
+        @for (home of tours(); track home.id) { <app-home-card [home]="home" [tall]="true" /> }
+      </div>
+    }
 
     @if (newest().length) {
       <div class="heading">

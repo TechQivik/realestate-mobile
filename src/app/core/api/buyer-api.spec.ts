@@ -50,3 +50,15 @@ describe('errors', () => {
     expect(kind(0, null)).toBe('offline');
   });
 });
+
+describe('property details that may be missing', () => {
+  const raw = { _id: '1', title: 'Sample: Show Flat', area: 'Porur', price: 10 };
+  it('labels a sample instead of using the title', () => {
+    expect(fromLegacy({ ...raw, sample: true })).toMatchObject({ title: 'Show Flat', sample: true });
+    expect(fromLegacy(raw)).toMatchObject({ title: 'Sample: Show Flat', sample: false });
+  });
+  it('fills in what the server leaves out', () => {
+    expect(fromLegacy(raw)).toMatchObject({ bathrooms: 0, areaSqft: 0, possession: null, description: '' });
+    expect(fromLegacy({ ...raw, bathrooms: 2, areaSqft: 900, possession: 'Ready to Move' })).toMatchObject({ bathrooms: 2, areaSqft: 900, possession: 'READY' });
+  });
+});

@@ -67,8 +67,8 @@ await cards().first().waitFor();
 await shot('explore');
 
 // Paging. The old server stops at 50 homes and the app must say so.
-await see(mode === 'v1' ? '61 homes' : /Many homes match/);
-const expected = mode === 'v1' ? 61 : 50;
+await see(mode === 'v1' ? '62 homes' : /Many homes match/);
+const expected = mode === 'v1' ? 62 : 50;
 for (let i = 0; i < 12 && (await cards().count()) < expected; i++) {
   await page.evaluate(async () => (await document.querySelector('app-explore-page ion-content').getScrollElement()).scrollTo(0, 1e6));
   await page.waitForTimeout(500);
@@ -201,6 +201,17 @@ await sheet().waitFor({ state: 'detached' });
 await page.locator('app-property-page ion-back-button').click();
 await page.waitForTimeout(600);
 console.log('  ok  expired business is explained');
+
+// Samples are labelled and can't be enquired about.
+await page.locator('app-explore-page input').fill('Yercaud');
+await see('Show Flat', cards().first());
+await see('Sample', cards().first());
+await cards().first().locator('a').click();
+await see(/This is a sample/, page.locator('app-property-page'));
+assert.equal(await page.getByRole('button', { name: 'Enquire' }).count(), 0);
+await shot('sample');
+await page.locator('app-property-page ion-back-button').click();
+await page.waitForTimeout(600);
 
 // Nothing found, then no connection.
 await page.locator('app-explore-page input').fill('Nowhere at all');

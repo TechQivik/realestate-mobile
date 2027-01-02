@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BuyerApi, PAGE_SIZE } from './buyer-api';
-import { CATEGORIES, Category, PropertyDetail, PropertyPage, PropertySummary, SearchFilter, Session, TransactionType } from './models';
+import { CATEGORIES, Category, PropertyDetail, PropertyPage, PropertySummary, RawExtras, SearchFilter, Session, TransactionType, extras, titleOf } from './models';
 
 export interface Envelope<T> {
   success: boolean;
@@ -8,7 +8,7 @@ export interface Envelope<T> {
   meta?: { page?: number; limit?: number; total?: number };
 }
 
-export interface V1Property {
+export interface V1Property extends RawExtras {
   id: string;
   title: string;
   category: string | null;
@@ -30,7 +30,7 @@ const MOST_BEDROOMS = 20;
 export function fromV1(raw: V1Property): PropertyDetail {
   return {
     id: raw.id,
-    title: raw.title,
+    title: titleOf(raw),
     locality: raw.location.locality,
     category: CATEGORIES.includes(raw.category as Category) ? (raw.category as Category) : null,
     transactionType: raw.transactionType,
@@ -40,6 +40,7 @@ export function fromV1(raw: V1Property): PropertyDetail {
     has360: Boolean(raw.media.has360Tour),
     images: raw.media.images ?? (raw.media.coverImage ? [raw.media.coverImage] : []),
     panorama: raw.media.panorama || null,
+    ...extras(raw),
   };
 }
 

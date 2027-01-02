@@ -61,7 +61,7 @@ export class PropertyPage {
       // What the phone already knows is shown at once, then replaced by the server's answer.
       this.home.set(
         (await this.properties.cached(this.id())) ??
-          (card?.id === this.id() ? { ...card, images: card.coverImage ? [card.coverImage] : [], panorama: null } : null),
+          (card?.id === this.id() ? { ...card, images: card.coverImage ? [card.coverImage] : [], panorama: null, description: '' } : null),
       );
     }
     try {

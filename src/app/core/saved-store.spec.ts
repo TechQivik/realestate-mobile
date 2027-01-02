@@ -7,7 +7,7 @@ import { SavedStore } from './saved-store';
 import { LocalStore } from './storage/local-store';
 
 const home = (id: string): PropertySummary => ({
-  id, title: id, locality: 'Porur', category: 'PLOT', transactionType: 'SALE', bedrooms: 0, priceRupees: 1, coverImage: null, has360: false,
+  id, title: id, locality: 'Porur', category: 'PLOT', transactionType: 'SALE', bedrooms: 0, priceRupees: 1, coverImage: null, has360: false, sample: false, bathrooms: 0, areaSqft: 0, possession: null,
 });
 
 describe('SavedStore', () => {
