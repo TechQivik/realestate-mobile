@@ -17,5 +17,5 @@ function serve(folder, port, fallback) {
     createReadStream(file).pipe(response);
   }).listen(port, '127.0.0.1', () => console.log(`${folder} on http://localhost:${port}`));
 }
-serve('www', 8100, 'index.html');
+serve('www/browser', 8100, 'index.html');
 serve('dev/pictures', 5100);

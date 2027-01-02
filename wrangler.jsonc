@@ -3,7 +3,7 @@
   "name": "realestate-mobile",
   "compatibility_date": "2026-12-30",
   "assets": {
-    "directory": "./www",
+    "directory": "./www/browser",
     "not_found_handling": "single-page-application"
   }
 }

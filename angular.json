@@ -33,10 +33,7 @@
               "src/theme/theme.scss",
               "node_modules/@photo-sphere-viewer/core/index.css"
             ],
-            "outputPath": {
-              "base": "www",
-              "browser": ""
-            }
+            "outputPath": "www"
           },
           "configurations": {
             "production": {
