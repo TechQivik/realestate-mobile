@@ -25,6 +25,8 @@ export const routes: Routes = [
   },
   { path: 'property/:id', loadComponent: () => import('./features/property-detail/property-page').then((m) => m.PropertyPage) },
   { path: 'property/:id/tour', loadComponent: () => import('./features/tour/tour-page').then((m) => m.TourPage) },
+  { path: 'sample', loadComponent: () => import('./features/tour/tour-page').then((m) => m.TourPage) },
+  { path: 'ar/:item', loadComponent: () => import('./features/ar/ar-page').then((m) => m.ArPage) },
   { path: '', redirectTo: 'tabs/home', pathMatch: 'full' },
   { path: '**', redirectTo: 'tabs/home' },
 ];

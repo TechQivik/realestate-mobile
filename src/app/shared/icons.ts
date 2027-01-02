@@ -1,14 +1,20 @@
 import { addIcons } from 'ionicons';
 import {
-  alertCircleOutline, appsOutline, expandOutline, waterOutline, bedOutline, businessOutline, keyOutline, locationOutline, navigateOutline, sparklesOutline, storefrontOutline, chevronForward, arrowBack, chatbubbleEllipsesOutline, checkmarkCircleOutline, closeOutline, cloudOfflineOutline, heart,
-  heartOutline, homeOutline, logOutOutline, mapOutline, openOutline, optionsOutline, personOutline, phonePortraitOutline,
+  addOutline, alertCircleOutline, appsOutline, arrowBack, bedOutline, businessOutline, chatbubbleEllipsesOutline,
+  checkmarkCircleOutline, chevronForward, closeOutline, cloudOfflineOutline, contractOutline, cubeOutline,
+  expandOutline, glassesOutline, gridOutline, heart, heartOutline, homeOutline, keyOutline, locationOutline,
+  logOutOutline, mapOutline, navigateOutline, openOutline, optionsOutline, personOutline, phonePortraitOutline, play,
+  removeOutline, sparklesOutline, storefrontOutline, waterOutline,
   scanOutline, searchOutline, shareSocialOutline, timeOutline,
 } from 'ionicons/icons';
 
 export function registerIcons(): void {
   addIcons({
-    alertCircleOutline, appsOutline, expandOutline, waterOutline, bedOutline, businessOutline, keyOutline, locationOutline, navigateOutline, sparklesOutline, storefrontOutline, chevronForward, arrowBack, chatbubbleEllipsesOutline, checkmarkCircleOutline, closeOutline, cloudOfflineOutline, heart,
-    heartOutline, homeOutline, logOutOutline, mapOutline, openOutline, optionsOutline, personOutline, phonePortraitOutline,
+    addOutline, alertCircleOutline, appsOutline, arrowBack, bedOutline, businessOutline, chatbubbleEllipsesOutline,
+    checkmarkCircleOutline, chevronForward, closeOutline, cloudOfflineOutline, contractOutline, cubeOutline,
+    expandOutline, glassesOutline, gridOutline, heart, heartOutline, homeOutline, keyOutline, locationOutline,
+    logOutOutline, mapOutline, navigateOutline, openOutline, optionsOutline, personOutline, phonePortraitOutline, play,
+    removeOutline, sparklesOutline, storefrontOutline, waterOutline,
     scanOutline, searchOutline, shareSocialOutline, timeOutline,
   });
 }

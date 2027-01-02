@@ -28,7 +28,7 @@
       }
     </div>
 
-    @if (withTour(); as home) { <app-home-tour-banner [homeId]="home.id" /> }
+    <app-home-tour-banner />
 
     @if (tours().length) {
       <div class="heading"><h2>{{ i18n.t('start.look') }}</h2></div>

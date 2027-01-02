@@ -1,8 +1,8 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { IonIcon, NavController } from '@ionic/angular';
 import { I18n } from '../../core/i18n/i18n';
 
-/** Opens the 360° view of the newest home that has one. */
+/** Opens the sample flat. It is part of the app, so this also works without the server. */
 @Component({
   selector: 'app-home-tour-banner',
   imports: [IonIcon],
@@ -26,9 +26,8 @@ import { I18n } from '../../core/i18n/i18n';
 export class HomeTourBanner {
   protected readonly i18n = inject(I18n);
   private readonly nav = inject(NavController);
-  readonly homeId = input.required<string>();
 
   protected open(): void {
-    void this.nav.navigateForward(['/property', this.homeId(), 'tour']);
+    void this.nav.navigateForward('/sample');
   }
 }

@@ -101,8 +101,12 @@ export class PropertyPage {
     void Browser.open({ url: `https://www.google.com/maps/search/?api=1&query=${query}` });
   }
 
-  protected openTour(): void {
-    void this.nav.navigateForward(['/property', this.id(), 'tour']);
+  protected openTour(mode?: 'vr'): void {
+    void this.nav.navigateForward(['/property', this.id(), 'tour'], { queryParams: { mode } });
+  }
+
+  protected openAr(): void {
+    void this.nav.navigateForward('/ar/sofa');
   }
 
   protected async enquire(home: PropertyDetail): Promise<void> {

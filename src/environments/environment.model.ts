@@ -15,4 +15,6 @@ export interface AppEnvironment {
   apiMode: 'legacy' | 'v1';
   /** Opened and shared from the app. The website has no page per property yet. */
   websiteUrl: string;
+  /** Where Cloudflare publishes this app. Android's AR viewer downloads the 3D models from here, so it must be https. */
+  publicUrl: string;
 }

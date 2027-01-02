@@ -7,4 +7,5 @@ export const environment: AppEnvironment = {
   browserApiOrigin: 'http://localhost:5000',
   apiMode: 'v1',
   websiteUrl: 'https://realestate.techqivik.workers.dev/',
+  publicUrl: 'https://realestate-mobile.techqivik.workers.dev/',
 };
