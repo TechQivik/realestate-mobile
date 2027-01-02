@@ -8,7 +8,7 @@ import { I18n, Language } from '../../core/i18n/i18n';
   template: `
     <ion-content>
       <main>
-        <img class="logo" src="logo.png" alt="TechQivik" width="170" />
+        <img class="logo" src="logo-full.webp" alt="TechQIVIK. Powering the Digital Future in Real Estate" width="300" height="79" />
         <img class="house" src="villa.webp" alt="" />
         <h1>{{ i18n.t('onboarding.title') }}</h1>
         <p>{{ i18n.t('onboarding.text') }}</p>
