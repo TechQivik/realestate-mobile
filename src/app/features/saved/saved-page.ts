@@ -30,7 +30,7 @@ import { StateMessage } from '../../shared/state-message';
       </main>
     </ion-content>
   `,
-  styles: 'ion-header .app-page { padding: 16px 16px 8px; } p { margin: 0 0 16px; } ion-button { margin: 0 0 16px; }',
+  styles: 'ion-header .app-page { padding: 16px; } p { margin: 0 0 16px; } ion-button { margin: 0 0 16px; }',
 })
 export class SavedPage {
   protected readonly i18n = inject(I18n);

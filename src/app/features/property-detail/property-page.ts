@@ -43,15 +43,9 @@ export class PropertyPage {
 
   protected readonly saved = computed(() => this.savedHomes.isSaved(this.id()));
   protected readonly enquired = computed(() => this.enquiries.sentFor(this.id()));
-  private readonly category = computed(() => {
+  protected readonly category = computed(() => {
     const category = this.home()?.category;
     return category ? this.i18n.t(`category.${category}`) : '';
-  });
-
-  protected readonly kind = computed(() => {
-    const home = this.home();
-    if (!home) return '';
-    return [this.i18n.t(home.transactionType === 'RENT' ? 'home.forRent' : 'home.forSale'), this.category()].filter(Boolean).join(' · ');
   });
 
   ionViewWillEnter(): void {

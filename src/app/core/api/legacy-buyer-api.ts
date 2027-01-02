@@ -65,22 +65,27 @@ export class LegacyBuyerApi extends BuyerApi {
 
   /** Homes seen so far, used by property(). */
   private readonly known = new Map<string, PropertyDetail>();
-  private results: PropertyDetail[] = [];
+  /** The last few searches, by filter. Home and Explore each page through their own. */
+  private readonly results = new Map<string, PropertyDetail[]>();
 
   /** STAND-IN for server paging and sorting: one call, then sorted and split on the phone. */
   async search(filter: SearchFilter, page: number): Promise<PropertyPage> {
-    if (page === 1) {
+    const key = JSON.stringify(filter);
+    if (page === 1 || !this.results.has(key)) {
       const found = await this.fetchList(toLegacyQuery(filter));
       const direction = filter.sort === 'PRICE_ASC' ? 1 : filter.sort === 'PRICE_DESC' ? -1 : 0;
       // "Newest" reverses MongoDB ids, which grow with time.
       found.sort((a, b) => (direction ? direction * (a.priceRupees - b.priceRupees) : b.id.localeCompare(a.id)));
-      this.results = found;
+      this.results.delete(key);
+      this.results.set(key, found);
+      if (this.results.size > 6) this.results.delete([...this.results.keys()][0]);
     }
+    const results = this.results.get(key)!;
     const end = page * PAGE_SIZE;
     return {
-      items: this.results.slice(end - PAGE_SIZE, end),
-      hasMore: this.results.length > end,
-      total: this.results.length < SERVER_LIMIT ? this.results.length : null,
+      items: results.slice(end - PAGE_SIZE, end),
+      hasMore: results.length > end,
+      total: results.length < SERVER_LIMIT ? results.length : null,
     };
   }
 

@@ -1,0 +1,22 @@
+.head { display: flex; align-items: center; justify-content: space-between; max-width: 640px; margin: 0 auto; padding: 8px 16px; }
+.head span { display: flex; gap: 4px; align-items: center; font-size: .875rem; font-weight: 600; }
+.head ion-icon { color: var(--ion-color-primary); font-size: 1.125rem; }
+.app-page { padding-top: 16px; }
+.hero { padding: 20px 16px 16px; border-radius: 20px; background: linear-gradient(90deg, #0b1f4bd9, #0b1f4b33 75%), url('/villa.svg') 70% 85% / cover #0b3f9e; color: #fff; }
+.hero h1 { max-width: 9em; margin: 0; font-size: 1.625rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.hero p { max-width: 11em; margin: 8px 0 24px; font-size: .875rem; line-height: 1.5; }
+:host-context(html[lang='ta']) .hero h1 { font-size: 1.375rem; }
+form { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 14px; border-radius: 14px; background: #fff; color: var(--app-navy); }
+form:focus-within { outline: 3px solid #7db4ff; }
+form ion-icon { flex: none; color: var(--ion-color-primary); font-size: 1.25rem; }
+input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: 500 1rem var(--ion-font-family); }
+input::placeholder { color: var(--app-muted); opacity: 1; }
+form button { min-height: 44px; padding: 0 16px; border-radius: 11px; background: var(--ion-color-primary); color: #fff; font: 600 .9375rem var(--ion-font-family); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+.tiles button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 2px; color: var(--app-navy); font: 600 .75rem/1.3 var(--ion-font-family); text-align: center; }
+.tiles ion-icon { padding: 10px; border-radius: 12px; font-size: 1.375rem; }
+:host-context(html[lang='ta']) .tiles button { font-size: .6875rem; }
+.heading { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 8px; }
+.heading h2 { margin: 0; font-size: 1.125rem; font-weight: 700; }
+.heading button { min-height: 44px; background: none; color: var(--ion-color-primary); font: 600 .875rem var(--ion-font-family); }
+.wait { padding-top: 32px; text-align: center; }

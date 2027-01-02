@@ -33,12 +33,12 @@ import { StateMessage } from '../../shared/state-message';
     </ion-content>
   `,
   styles: `
-    ion-content { --background: #10392e; }
+    ion-content { --background: #0b1f4b; }
     .stage { position: absolute; inset: 0; }
     .wait { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-    .hint { position: absolute; right: 16px; bottom: calc(24px + var(--ion-safe-area-bottom)); left: 16px; margin: 0 auto; width: fit-content; padding: 8px 14px; border-radius: 8px; background: #10392ee0; color: #fff; text-align: center; pointer-events: none; }
+    .hint { position: absolute; right: 16px; bottom: calc(24px + var(--ion-safe-area-bottom)); left: 16px; margin: 0 auto; width: fit-content; padding: 8px 14px; border-radius: 8px; background: #0b1f4be0; color: #fff; text-align: center; pointer-events: none; }
     .on { --background: var(--app-accent); --color: #241b16; }
-    app-state-message { color: #fff; --app-muted: #d5e5dd; --ion-color-primary: var(--app-accent); }
+    app-state-message { color: #fff; --app-muted: #cfe0ff; --ion-color-primary: var(--app-accent); }
   `,
 })
 export class TourPage {

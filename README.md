@@ -29,7 +29,7 @@ npx cap open ios       # a Mac with Xcode 27 or newer
 
 ## Browser version
 
-Cloudflare builds this repository and publishes the browser version when `main` changes (`wrangler.jsonc`). It uses the production settings, so its address must also be in the server's `CORS_ORIGIN`.
+Cloudflare builds this repository and publishes the browser version when `main` changes (`wrangler.jsonc`). It uses the production settings. `worker/index.js` passes its `/api` calls on to the backend, so the browser only talks to one address. Preview builds do the same, so they also use the **live** backend.
 
 ## Two backends, one switch
 
@@ -47,7 +47,7 @@ After `/api/v1` is deployed, set `apiMode: 'v1'` in `environment.prod.ts`. Then 
 ## To confirm before a release
 
 - **Backend address.** `environment.prod.ts` has the address the website uses. The document says "to be confirmed".
-- **CORS.** The server's `CORS_ORIGIN` must include `https://localhost` (Android) and `capacitor://localhost` (iOS). Without them the installed app can't reach the server.
+- **Backend address.** It is set in `src/environments/environment.prod.ts` and in `worker/index.js`. No `CORS_ORIGIN` entry is needed: the installed app calls the server with the phone's own network code (`core/api/native-backend.ts`).
 - **App id.** `com.techqivik.realestate` is a guess, and it is fixed after the first store release.
 - **Tamil.** `src/app/core/i18n/ta.ts` needs a native speaker's check.
 - **Account deletion.** App stores require a way to delete an account made in the app. The backend has none yet.

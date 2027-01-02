@@ -8,7 +8,8 @@ import { I18n, Language } from '../../core/i18n/i18n';
   template: `
     <ion-content>
       <main>
-        <img src="favicon.svg" alt="" width="56" height="56" />
+        <img class="logo" src="logo.png" alt="TechQivik" width="170" />
+        <img class="house" src="villa.svg" alt="" />
         <h1>{{ i18n.t('onboarding.title') }}</h1>
         <p>{{ i18n.t('onboarding.text') }}</p>
         <h2 id="language">{{ i18n.t('onboarding.language') }}</h2>
@@ -22,16 +23,17 @@ import { I18n, Language } from '../../core/i18n/i18n';
     </ion-content>
   `,
   styles: `
-    ion-content { --background: var(--ion-color-primary); --color: #fff; }
-    main { display: flex; flex-direction: column; justify-content: center; min-height: 100%; max-width: 480px; margin: 0 auto; padding: 32px 24px calc(32px + var(--ion-safe-area-bottom)); }
-    h1 { margin: 24px 0 12px; font: 500 2rem/1.25 var(--app-serif); }
-    p { margin: 0 0 32px; color: #d5e5dd; line-height: 1.55; }
-    h2 { margin: 0 0 12px; font-size: 1rem; }
-    .languages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
-    .languages button { min-height: 64px; border: 1px solid #8fb0a3; border-radius: 12px; background: transparent; color: #fff; font: 600 1.125rem var(--ion-font-family); }
-    .languages button[aria-pressed='true'] { background: #f4f3ed; border-color: #f4f3ed; color: var(--ion-color-primary); }
-    ion-button { --background: var(--app-accent); --color: #241b16; }
-    small { margin-top: 16px; color: #d5e5dd; font-size: .875rem; line-height: 1.5; text-align: center; }
+    ion-content { --background: linear-gradient(#fff 55%, #dbe9ff); }
+    main { display: flex; flex-direction: column; justify-content: center; min-height: 100%; max-width: 480px; margin: 0 auto; padding: calc(24px + var(--ion-safe-area-top)) 24px calc(24px + var(--ion-safe-area-bottom)); text-align: center; }
+    .logo { align-self: center; }
+    .house { width: 100%; margin: 24px 0; aspect-ratio: 3 / 2; object-fit: cover; object-position: 75% 100%; border-radius: 24px; }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
+    p { margin: 0 0 24px; color: var(--app-muted); line-height: 1.55; }
+    h2 { margin: 0 0 10px; font-size: .9375rem; font-weight: 600; }
+    .languages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .languages button { min-height: 52px; border: 1px solid #b7c8e4; border-radius: 12px; background: #fff; color: var(--app-navy); font: 600 1rem var(--ion-font-family); }
+    .languages button[aria-pressed='true'] { border: 2px solid var(--ion-color-primary); background: var(--app-sky); color: var(--ion-color-primary); }
+    small { margin-top: 12px; color: var(--app-muted); font-size: .8125rem; line-height: 1.5; }
   `,
 })
 export class WelcomePage {
@@ -43,6 +45,6 @@ export class WelcomePage {
   }
   protected async start(): Promise<void> {
     await this.i18n.choose(this.i18n.language());
-    await this.nav.navigateRoot('/tabs/explore');
+    await this.nav.navigateRoot('/tabs/home');
   }
 }

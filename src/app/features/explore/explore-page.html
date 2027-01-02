@@ -2,7 +2,7 @@
   <ion-toolbar>
     <div class="head">
       <div class="top">
-        <h1 class="app-title">{{ i18n.t('tab.explore') }}</h1>
+        <h1 class="app-title">{{ i18n.t('explore.title') }}</h1>
         <div class="switch">
           <button type="button" [attr.aria-pressed]="search.filter().transactionType === 'SALE'" (click)="setType('SALE')">{{ i18n.t('explore.buy') }}</button>
           <button type="button" [attr.aria-pressed]="search.filter().transactionType === 'RENT'" (click)="setType('RENT')">{{ i18n.t('explore.rent') }}</button>
@@ -16,6 +16,12 @@
           <ion-icon slot="icon-only" name="options-outline" aria-hidden="true" />
           @if (search.activeFilters(); as active) { <span class="badge">{{ active }}</span> }
         </ion-button>
+      </div>
+      <div class="kinds" role="group" [attr.aria-label]="i18n.t('filter.type')">
+        <button type="button" class="chip" [attr.aria-pressed]="!search.filter().categories.length" (click)="setKind(null)">{{ i18n.t('explore.all') }}</button>
+        @for (category of categories; track category) {
+          <button type="button" class="chip" [attr.aria-pressed]="search.filter().categories.includes(category)" (click)="setKind(category)">{{ kindLabel(category) }}</button>
+        }
       </div>
       @if (typing() && !search.filter().locality && search.recent().length) {
         <div class="chips" role="group" [attr.aria-label]="i18n.t('explore.recent')">

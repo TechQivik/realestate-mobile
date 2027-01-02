@@ -4,6 +4,7 @@ import { AppEnvironment } from './environment.model';
 export const environment: AppEnvironment = {
   production: false,
   apiOrigin: 'http://localhost:5000',
+  browserApiOrigin: 'http://localhost:5000',
   apiMode: 'legacy',
   websiteUrl: 'https://realestate.techqivik.workers.dev/',
 };

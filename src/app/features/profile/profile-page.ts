@@ -15,11 +15,13 @@ import { I18n } from '../../core/i18n/i18n';
     <ion-content>
       <main class="app-page">
         @if (session.email(); as email) {
-          <p class="email">{{ email }}</p>
+          <p class="email app-card"><ion-icon name="person-outline" aria-hidden="true" />{{ email }}</p>
         } @else {
+          <div class="guest app-card">
           <h2>{{ i18n.t('profile.guest') }}</h2>
           <p class="app-muted">{{ i18n.t('profile.guestText') }}</p>
           <ion-button expand="block" (click)="auth.ensureSignedIn()">{{ i18n.t('auth.login') }}</ion-button>
+          </div>
         }
         <h2 id="language">{{ i18n.t('profile.language') }}</h2>
         <div class="chips" role="group" aria-labelledby="language">
@@ -37,10 +39,12 @@ import { I18n } from '../../core/i18n/i18n';
     </ion-content>
   `,
   styles: `
-    ion-header .app-page { padding: 16px 16px 8px; }
+    ion-header .app-page { padding: 16px; }
     h2 { margin: 24px 0 8px; font-size: 1.0625rem; font-weight: 600; }
     h2 + p { margin: 0 0 16px; }
-    .email { margin: 8px 0 0; font-size: 1.125rem; overflow-wrap: anywhere; }
+    .guest { margin-top: 8px; padding: 16px; } .guest h2 { margin-top: 0; }
+    .email { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; padding: 16px; font-weight: 600; overflow-wrap: anywhere; }
+    .email ion-icon { flex: none; padding: 10px; border-radius: 50%; background: var(--app-sky); color: var(--ion-color-primary); font-size: 1.375rem; }
     .links { margin-top: 32px; }
     .version { margin-top: 32px; text-align: center; font-size: .875rem; }
   `,

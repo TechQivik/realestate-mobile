@@ -1,8 +1,8 @@
 import { HttpClient, HttpContext, HttpContextToken } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, timeout } from 'rxjs';
-import { environment } from '../../../environments/environment';
 import { toApiError } from './api-error';
+import { API_ORIGIN } from './origin';
 
 /** Marks a request that must carry the access token. */
 export const NEEDS_SESSION = new HttpContextToken<boolean>(() => false);
@@ -25,7 +25,7 @@ export class ApiHttp {
     try {
       return await firstValueFrom(
         this.http
-          .request<T>(method, environment.apiOrigin + path, {
+          .request<T>(method, API_ORIGIN + path, {
             params: options.query,
             body: options.body,
             context: new HttpContext().set(NEEDS_SESSION, options.session ?? false),

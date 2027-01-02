@@ -42,6 +42,11 @@ export class SearchStore {
     await this.reload();
   }
 
+  /** First load of the Explore tab, unless Home has already started a search for it. */
+  start(): void {
+    if (!this.request) void this.reload();
+  }
+
   /** `quiet` keeps the current list on screen, for pull to refresh. */
   async reload(quiet = false): Promise<void> {
     const request = ++this.request;

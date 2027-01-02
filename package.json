@@ -1,13 +1,13 @@
 {
   "name": "techqivik-realestate-mobile",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": {
     "start": "ng serve --port 8100",
     "start:v1": "ng serve --port 8100 --configuration development-v1",
     "build": "ng build",
     "build:dev": "ng build --configuration development",
     "build:v1": "ng build --configuration development-v1",
-    "test": "ng test --watch=false",
+    "test": "node --test worker/index.spec.js && ng test --watch=false",
     "seed": "node dev/seed.mjs",
     "preview": "node dev/serve.mjs",
     "journey": "node dev/journey.mjs",
@@ -31,6 +31,7 @@
     "@capacitor/network": "^9.0.3",
     "@capacitor/preferences": "^9.0.3",
     "@capacitor/share": "^9.0.3",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
     "@ionic/angular": "^9.1.2",
     "@photo-sphere-viewer/core": "^5.15.1",
     "@photo-sphere-viewer/gyroscope-plugin": "^5.15.1",

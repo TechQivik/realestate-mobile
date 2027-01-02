@@ -3,7 +3,7 @@ import {
   InfiniteScrollCustomEvent, IonButton, IonContent, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent,
   IonRefresher, IonRefresherContent, IonSearchbar, IonSkeletonText, IonToolbar, ModalController, RefresherCustomEvent,
 } from '@ionic/angular';
-import { EMPTY_FILTER, TransactionType } from '../../core/api/models';
+import { CATEGORIES, Category, EMPTY_FILTER, TransactionType } from '../../core/api/models';
 import { I18n } from '../../core/i18n/i18n';
 import { SearchStore } from '../../core/search-store';
 import { HomeCard } from '../../shared/home-card';
@@ -25,6 +25,7 @@ export class ExplorePage {
   private readonly modals = inject(ModalController);
 
   private readonly content = viewChild.required(IonContent);
+  protected readonly categories = CATEGORIES;
   protected readonly typing = signal(false);
   protected readonly count = computed(() => {
     const total = this.search.total();
@@ -33,7 +34,7 @@ export class ExplorePage {
   });
 
   constructor() {
-    void this.search.reload();
+    this.search.start();
     // A new search starts at the top of the list.
     effect(() => {
       if (this.search.loading()) void this.content().scrollToTop();
@@ -44,6 +45,12 @@ export class ExplorePage {
     if (transactionType === this.search.filter().transactionType) return;
     // Sale and rent budgets are on different scales.
     void this.search.change({ transactionType, minRupees: null, maxRupees: null });
+  }
+  protected kindLabel(category: Category): string {
+    return this.i18n.t(`category.${category}`);
+  }
+  protected setKind(category: Category | null): void {
+    void this.search.change({ categories: category ? [category] : [] });
   }
   protected setLocality(event: Event): void {
     void this.search.change({ locality: (event as CustomEvent<{ value?: string | null }>).detail.value ?? '' });

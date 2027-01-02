@@ -13,8 +13,8 @@ import { IonButton, IonIcon } from '@ionic/angular';
   `,
   styles: `
     :host { display: block; padding: 48px 16px; text-align: center; }
-    ion-icon { font-size: 2.5rem; color: var(--ion-color-primary); }
-    h2 { margin: 12px 0 4px; font: 500 1.25rem/1.35 var(--app-serif); }
+    ion-icon { padding: 18px; border-radius: 50%; background: var(--app-sky); font-size: 2.25rem; color: var(--ion-color-primary); }
+    h2 { margin: 12px 0 4px; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
     p { margin: 0 auto 16px; max-width: 34ch; color: var(--app-muted); line-height: 1.5; }
   `,
 })

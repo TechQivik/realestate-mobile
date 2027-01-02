@@ -17,7 +17,7 @@ import { Photo } from './photo';
           <strong>{{ i18n.price(home()) }}</strong>
           <h2>{{ home().title }}</h2>
           @if (i18n.facts(home()); as facts) { <p>{{ facts }}</p> }
-          <p>{{ home().locality }}</p>
+          <p class="place"><ion-icon name="location-outline" aria-hidden="true" />{{ home().locality }}</p>
         </div>
       </a>
       @if (home().has360) { <span class="tour"><ion-icon name="scan-outline" aria-hidden="true" />{{ i18n.t('home.tour') }}</span> }
@@ -27,14 +27,17 @@ import { Photo } from './photo';
     </article>
   `,
   styles: `
-    article { position: relative; margin-bottom: 16px; overflow: hidden; border-radius: 12px; background: #fff; }
-    a { display: block; color: inherit; text-decoration: none; }
-    .text { padding: 12px 16px 16px; }
-    strong { color: var(--ion-color-primary); font-size: 1.25rem; }
-    h2 { margin: 2px 0 4px; font: 500 1.125rem/1.35 var(--app-serif); }
-    p { margin: 0; color: var(--app-muted); line-height: 1.45; }
-    .tour { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 8px; background: var(--ion-color-primary); color: #fff; font-size: .875rem; pointer-events: none; }
-    .heart { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--ion-color-danger); font-size: 1.5rem; }
+    article { position: relative; margin-bottom: 12px; border-radius: 16px; background: #fff; box-shadow: var(--app-shadow); }
+    a { display: grid; grid-template-columns: 116px 1fr; gap: 14px; min-height: 132px; padding: 10px; color: inherit; text-decoration: none; }
+    app-photo { height: 100%; min-height: 112px; overflow: hidden; aspect-ratio: auto; border-radius: 12px; }
+    .text { align-self: center; min-width: 0; }
+    strong { display: block; padding-right: 44px; color: var(--ion-color-primary); font-size: 1.125rem; font-weight: 800; }
+    h2 { margin: 2px 0 4px; font-size: .9375rem; font-weight: 700; line-height: 1.35; }
+    p { margin: 0; color: var(--app-muted); font-size: .8125rem; line-height: 1.5; }
+    .place { display: flex; gap: 4px; align-items: center; }
+    .place ion-icon { flex: none; }
+    .tour { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 4px; align-items: center; padding: 3px 7px; border-radius: 8px; background: var(--ion-color-primary); color: #fff; font-size: .6875rem; font-weight: 600; pointer-events: none; }
+    .heart { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: none; color: var(--ion-color-danger); font-size: 1.375rem; }
   `,
 })
 export class HomeCard {

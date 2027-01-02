@@ -22,7 +22,7 @@ import { StateMessage } from '../../shared/state-message';
           }
           @if (enquiries.items(); as items) {
             @for (item of items; track item.id) {
-              <button type="button" [disabled]="!item.propertyId" (click)="open(item.propertyId)">
+              <button type="button" class="app-card" [disabled]="!item.propertyId" (click)="open(item.propertyId)">
                 <strong>{{ item.propertyTitle ?? i18n.t('enquiries.removedHome') }}</strong>
                 <span>{{ i18n.t('enquiries.sentOn', { date: i18n.date(item.createdAt) }) }}</span>
                 <span>{{ i18n.t('enquiries.contact', { phone: item.phone }) }}</span>
@@ -38,8 +38,8 @@ import { StateMessage } from '../../shared/state-message';
     </ion-content>
   `,
   styles: `
-    ion-header .app-page { padding: 16px 16px 8px; }
-    button { display: grid; gap: 4px; width: 100%; padding: 16px 0; border-bottom: 1px solid var(--app-line); background: none; color: inherit; font: inherit; text-align: start; line-height: 1.45; }
+    ion-header .app-page { padding: 16px; }
+    button { display: grid; gap: 4px; width: 100%; margin-bottom: 12px; padding: 16px; color: inherit; font: inherit; text-align: start; line-height: 1.45; }
     strong { font-size: 1.0625rem; }
     span { color: var(--app-muted); }
     .wait { padding-top: 64px; text-align: center; }

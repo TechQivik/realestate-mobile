@@ -11,12 +11,15 @@ import { I18n } from '../../core/i18n/i18n';
   template: `
     <ion-header>
       <ion-toolbar>
-        <ion-title>{{ title() }}</ion-title>
+        <ion-title />
         <ion-buttons slot="end"><ion-button (click)="close()" [attr.aria-label]="i18n.t('common.close')"><ion-icon slot="icon-only" name="close-outline" /></ion-button></ion-buttons>
       </ion-toolbar>
     </ion-header>
     <ion-content>
       <main class="app-page">
+        <img class="logo" src="logo.png" alt="TechQivik" width="170" />
+        <h1 class="app-title">{{ i18n.t(mode() === 'login' ? 'auth.welcome' : 'auth.join') }}</h1>
+        <p class="app-muted">{{ i18n.t(mode() === 'login' ? 'auth.welcomeText' : 'auth.joinText') }}</p>
         <form novalidate (submit)="submit($event)">
           <ion-input
             type="email" inputmode="email" autocomplete="email" autocapitalize="off" fill="outline" labelPlacement="stacked"
@@ -37,7 +40,7 @@ import { I18n } from '../../core/i18n/i18n';
       </main>
     </ion-content>
   `,
-  styles: 'form { display: grid; gap: 16px; margin: 16px 0 8px; } .app-notice { margin: 0; }',
+  styles: 'ion-content, ion-toolbar { --background: #fff; } ion-header.header-md { box-shadow: none; } .logo { display: block; margin: 8px auto 28px; } h1, h1 + p { text-align: center; } h1 + p { margin: 6px 0 24px; } form { display: grid; gap: 16px; margin: 16px 0 8px; } .app-notice { margin: 0; }',
 })
 export class AuthSheet {
   protected readonly i18n = inject(I18n);

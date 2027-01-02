@@ -33,28 +33,26 @@
       }
       <p class="price">{{ i18n.price(home) }}</p>
       <h1 class="app-title">{{ home.title }}</h1>
-      <p class="app-muted">{{ home.locality }}</p>
+      <p class="place app-muted"><ion-icon name="location-outline" aria-hidden="true" />{{ home.locality }}</p>
 
       @if (enquired(); as sent) {
         <p class="sent"><ion-icon name="checkmark-circle-outline" aria-hidden="true" />{{ i18n.t('home.enquired', { date: i18n.date(sent.createdAt) }) }}</p>
       }
 
-      @if (home.has360) {
-        <button type="button" class="tour" [disabled]="!home.panorama" (click)="openTour()">
-          <ion-icon name="scan-outline" aria-hidden="true" />
-          <span><strong>{{ i18n.t('home.tour') }}</strong>{{ i18n.t('home.tourText') }}</span>
-        </button>
-      }
-
-      <dl>
-        <div><dt>{{ i18n.t('home.type') }}</dt><dd>{{ kind() }}</dd></div>
-        @if (home.bedrooms) { <div><dt>{{ i18n.t('filter.bedrooms') }}</dt><dd>{{ home.bedrooms }}</dd></div> }
-        <div><dt>{{ i18n.t('home.locality') }}</dt><dd>{{ home.locality }}</dd></div>
+      <dl class="app-card">
+        @if (home.bedrooms) { <div><ion-icon name="bed-outline" aria-hidden="true" /><dt>{{ i18n.t('filter.bedrooms') }}</dt><dd>{{ home.bedrooms }}</dd></div> }
+        @if (category()) { <div><ion-icon name="business-outline" aria-hidden="true" /><dt>{{ i18n.t('home.type') }}</dt><dd>{{ category() }}</dd></div> }
+        <div><ion-icon name="pricetag-outline" aria-hidden="true" /><dt>{{ i18n.t('home.listing') }}</dt><dd>{{ i18n.t(home.transactionType === 'RENT' ? 'home.forRent' : 'home.forSale') }}</dd></div>
       </dl>
 
-      <ion-button expand="block" fill="outline" (click)="openMap(home)"><ion-icon slot="start" name="map-outline" aria-hidden="true" />{{ i18n.t('home.map') }}</ion-button>
+      <div class="experiences">
+        @if (home.has360) {
+          <button type="button" class="tour" [disabled]="!home.panorama" (click)="openTour()"><ion-icon name="scan-outline" aria-hidden="true" />{{ i18n.t('home.tour') }}</button>
+        }
+        <button type="button" (click)="openMap(home)"><ion-icon name="navigate-outline" aria-hidden="true" />{{ i18n.t('home.map') }}</button>
+      </div>
 
-      <section>
+      <section class="app-card">
         <h2>{{ i18n.t('home.approved') }}</h2>
         <p class="app-muted">{{ i18n.t('home.approvedText') }}</p>
       </section>

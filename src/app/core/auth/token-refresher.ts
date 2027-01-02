@@ -1,7 +1,7 @@
 import { HttpBackend, HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, timeout } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { API_ORIGIN } from '../api/origin';
 import { SessionStore } from './session-store';
 
 interface RefreshReply { data: { accessToken: string; refreshToken: string } }
@@ -32,7 +32,7 @@ export class TokenRefresher {
     try {
       const { data } = await firstValueFrom(
         this.http
-          .post<RefreshReply>(`${environment.apiOrigin}/api/v1/auth/refresh`, { refreshToken: session.refreshToken })
+          .post<RefreshReply>(`${API_ORIGIN}/api/v1/auth/refresh`, { refreshToken: session.refreshToken })
           .pipe(timeout(60_000)),
       );
       // Signed out while waiting: do not bring the session back.
